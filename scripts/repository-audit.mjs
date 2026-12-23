@@ -27,8 +27,15 @@ if(releaseAudit.includes(pkg.version))failures.push("release-audit.mjs contains 
 const exactHeadTag=git(["describe","--tags","--exact-match","HEAD"]);if(exactHeadTag&&exactHeadTag!==`v${pkg.version}`)failures.push(`HEAD tag ${exactHeadTag} != v${pkg.version}`)
 if(!changelog.includes(`## v${pkg.version}`))warnings.push(`CHANGELOG has no v${pkg.version} heading yet`)
 const todoTarget=repo.tracking?.master_todo?path.resolve(root,repo.tracking.master_todo):path.join(root,"ROCKSOUL-TODO.json")
+const todoOutsideRepo=path.relative(root,todoTarget).startsWith("..")
 const todoExists=(await exists("ROCKSOUL-TODO.json"))||(await access(todoTarget).then(()=>true,()=>false))
-if(!todoExists)failures.push(`missing governance file: ${repo.tracking?.master_todo||"ROCKSOUL-TODO.json"}`)
+if(!todoExists){
+  if(todoOutsideRepo&&process.env.GITHUB_ACTIONS==="true"){
+    warnings.push(`workspace TODO not available in isolated checkout (${repo.tracking?.master_todo})`)
+  }else{
+    failures.push(`missing governance file: ${repo.tracking?.master_todo||"ROCKSOUL-TODO.json"}`)
+  }
+}
 for(const required of ["ROCKSOUL-REPO.json","README.md","CHANGELOG.md",".github/workflows/ci.yml","docs/UI-ARCHITECTURE.md","docs/UI-ARCHITECTURE-RULES.md","docs/ui-component-inventory.json"]){if(!(await exists(required)))failures.push(`missing governance file: ${required}`)}
 for(const requiredStep of ["npm ci --no-audit --no-fund","git diff --exit-code -- dist","npm run audit:repository"]){if(!ci.includes(requiredStep))failures.push(`CI missing strict gate: ${requiredStep}`)}
 if(!ci.includes("workflow_dispatch:"))failures.push("CI must support explicit workflow_dispatch for promoted main verification")
