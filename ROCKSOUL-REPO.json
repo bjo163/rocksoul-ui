@@ -13,7 +13,7 @@
     "release_gate": "all-contracts-green"
   },
   "tracking": {
-    "master_todo": "../../../MASTER-TODO.json"
+    "master_todo": "../todo/rocksoul-ui.json"
   },
   "automation": {
     "sync_enabled": true,
