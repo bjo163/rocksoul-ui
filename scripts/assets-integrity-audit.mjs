@@ -11,7 +11,7 @@ const expectedCommit=contract.match(/commit:\s*"([0-9a-f]{40})"/)?.[1]
 const expectedRelease=contract.match(/assetRelease:\s*"([^"]+)"/)?.[1]
 const failures=[]
 const seen=new Set()
-const textAsset=/\.(?:css|html|json|svg|txt)$/i
+const textAsset=/\.(?:css|html|json|md|svg|txt)$/i
 
 for(const entry of lock.files??[]){
   if(!entry.path || seen.has(entry.path)) failures.push(`${entry.path??"<missing>"}: duplicate or invalid lock path`)

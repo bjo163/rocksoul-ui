@@ -26,7 +26,10 @@ if(lock.packages?.[""]?.name!==pkg.name)failures.push("package-lock root package
 if(releaseAudit.includes(pkg.version))failures.push("release-audit.mjs contains current package version literally")
 const exactHeadTag=git(["describe","--tags","--exact-match","HEAD"]);if(exactHeadTag&&exactHeadTag!==`v${pkg.version}`)failures.push(`HEAD tag ${exactHeadTag} != v${pkg.version}`)
 if(!changelog.includes(`## v${pkg.version}`))warnings.push(`CHANGELOG has no v${pkg.version} heading yet`)
-for(const required of ["ROCKSOUL-REPO.json","ROCKSOUL-TODO.json","README.md","CHANGELOG.md",".github/workflows/ci.yml","docs/UI-ARCHITECTURE.md","docs/UI-ARCHITECTURE-RULES.md","docs/ui-component-inventory.json"]){if(!(await exists(required)))failures.push(`missing governance file: ${required}`)}
+const todoTarget=repo.tracking?.master_todo?path.resolve(root,repo.tracking.master_todo):path.join(root,"ROCKSOUL-TODO.json")
+const todoExists=(await exists("ROCKSOUL-TODO.json"))||(await access(todoTarget).then(()=>true,()=>false))
+if(!todoExists)failures.push(`missing governance file: ${repo.tracking?.master_todo||"ROCKSOUL-TODO.json"}`)
+for(const required of ["ROCKSOUL-REPO.json","README.md","CHANGELOG.md",".github/workflows/ci.yml","docs/UI-ARCHITECTURE.md","docs/UI-ARCHITECTURE-RULES.md","docs/ui-component-inventory.json"]){if(!(await exists(required)))failures.push(`missing governance file: ${required}`)}
 for(const requiredStep of ["npm ci --no-audit --no-fund","git diff --exit-code -- dist","npm run audit:repository"]){if(!ci.includes(requiredStep))failures.push(`CI missing strict gate: ${requiredStep}`)}
 if(!ci.includes("workflow_dispatch:"))failures.push("CI must support explicit workflow_dispatch for promoted main verification")
 for(const requiredStep of ["actions: write","VALIDATED_SHA","git merge-base --is-ancestor","gh workflow run ci.yml --ref main"]){if(!promote.includes(requiredStep))failures.push(`promotion workflow missing release-chain contract: ${requiredStep}`)}
