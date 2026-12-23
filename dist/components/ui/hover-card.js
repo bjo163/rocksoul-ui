@@ -1,25 +1,25 @@
 "use client";
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
-import { HoverCard as n } from "radix-ui";
-//#region src/components/ui/hover-card.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { HoverCard as t } from "radix-ui";
+import { jsx as n } from "react/jsx-runtime";
+// src/components/ui/hover-card.tsx
 function r({ ...e }) {
-	return /* @__PURE__ */ t(n.Root, {
+	return /* @__PURE__ */ n(t.Root, {
 		"data-slot": "hover-card",
 		...e
 	});
 }
 function i({ ...e }) {
-	return /* @__PURE__ */ t(n.Trigger, {
+	return /* @__PURE__ */ n(t.Trigger, {
 		"data-slot": "hover-card-trigger",
 		...e
 	});
 }
 function a({ className: r, align: i = "center", sideOffset: a = 4, ...o }) {
-	return /* @__PURE__ */ t(n.Portal, {
+	return /* @__PURE__ */ n(t.Portal, {
 		"data-slot": "hover-card-portal",
-		children: /* @__PURE__ */ t(n.Content, {
+		children: /* @__PURE__ */ n(t.Content, {
 			"data-slot": "hover-card-content",
 			align: i,
 			sideOffset: a,
@@ -28,5 +28,4 @@ function a({ className: r, align: i = "center", sideOffset: a = 4, ...o }) {
 		})
 	});
 }
-//#endregion
 export { r as HoverCard, a as HoverCardContent, i as HoverCardTrigger };

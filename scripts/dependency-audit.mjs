@@ -69,13 +69,18 @@ for (const name of inventory.keys()) {
   if (!(name in direct)) failures.push(`${name}: THIRD-PARTY-NOTICES.md inventories a non-direct dependency`)
 }
 
-const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm"
-const audit = spawnSync(npmCommand, ["audit", "--json", "--audit-level=high"], {
-  cwd: root,
-  encoding: "utf8",
-  stdio: ["ignore", "pipe", "pipe"],
-  ...(process.platform === "win32" ? { shell: true } : {}),
-})
+const audit = process.platform === "win32"
+  ? spawnSync("npm.cmd audit --json --audit-level=high", {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+      shell: true,
+    })
+  : spawnSync("npm", ["audit", "--json", "--audit-level=high"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    })
 if (audit.error) failures.push(`npm audit could not execute: ${audit.error.message}`)
 else {
   try {

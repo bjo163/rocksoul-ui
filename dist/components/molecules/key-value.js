@@ -1,7 +1,7 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t, jsxs as n } from "react/jsx-runtime";
 import "react";
-//#region src/components/molecules/key-value.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t, jsxs as n } from "react/jsx-runtime";
+// src/components/molecules/key-value.tsx
 function r({ className: r, label: i, value: a, ...o }) {
 	return /* @__PURE__ */ n("dl", {
 		"data-slot": "key-value",
@@ -16,5 +16,4 @@ function r({ className: r, label: i, value: a, ...o }) {
 		})]
 	});
 }
-//#endregion
 export { r as KeyValue };

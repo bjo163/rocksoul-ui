@@ -1,7 +1,7 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
-//#region src/components/ui/input.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t } from "react/jsx-runtime";
+// src/components/ui/input.tsx
 function n({ className: n, type: r, ...i }) {
 	return /* @__PURE__ */ t("input", {
 		type: r,
@@ -10,5 +10,4 @@ function n({ className: n, type: r, ...i }) {
 		...i
 	});
 }
-//#endregion
 export { n as Input };

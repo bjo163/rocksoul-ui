@@ -1,7 +1,7 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t, jsxs as n } from "react/jsx-runtime";
 import "react";
-//#region src/components/organisms/timeline.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t, jsxs as n } from "react/jsx-runtime";
+// src/components/organisms/timeline.tsx
 function r({ items: r, className: i, ...a }) {
 	return /* @__PURE__ */ t("ol", {
 		"data-slot": "timeline",
@@ -48,5 +48,4 @@ function r({ items: r, className: i, ...a }) {
 		}, e.id))
 	});
 }
-//#endregion
 export { r as Timeline };

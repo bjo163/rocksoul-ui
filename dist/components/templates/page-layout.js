@@ -1,8 +1,8 @@
 "use client";
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t, jsxs as n } from "react/jsx-runtime";
 import "react";
-//#region src/components/templates/page-layout.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t, jsxs as n } from "react/jsx-runtime";
+// src/components/templates/page-layout.tsx
 function r({ title: r, description: i, eyebrow: a, breadcrumbs: o, actions: s, className: c }) {
 	return /* @__PURE__ */ n("header", {
 		"data-slot": "page-header",
@@ -80,5 +80,4 @@ function a({ header: r, sidebar: i, children: a, footer: o, className: s, conten
 		]
 	});
 }
-//#endregion
 export { a as AppShell, r as PageHeader, i as PageSection };

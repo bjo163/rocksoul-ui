@@ -1,20 +1,20 @@
 "use client";
-import { Button as e } from "../ui/button.js";
-import { Input as t } from "../ui/input.js";
-import { jsx as n, jsxs as r } from "react/jsx-runtime";
-import * as i from "react";
-//#region src/components/molecules/password-input.tsx
-var a = i.forwardRef(({ className: a, showLabel: o = "Show password", hideLabel: s = "Hide password", ...c }, l) => {
-	let [u, d] = i.useState(!1);
-	return /* @__PURE__ */ r("div", {
+import * as e from "react";
+import { Button as t } from "../ui/button.js";
+import { Input as n } from "../ui/input.js";
+import { jsx as r, jsxs as i } from "react/jsx-runtime";
+// src/components/molecules/password-input.tsx
+var a = e.forwardRef(({ className: a, showLabel: o = "Show password", hideLabel: s = "Hide password", ...c }, l) => {
+	let [u, d] = e.useState(!1);
+	return /* @__PURE__ */ i("div", {
 		className: "relative w-full",
 		"data-slot": "password-input",
-		children: [/* @__PURE__ */ n(t, {
+		children: [/* @__PURE__ */ r(n, {
 			ref: l,
 			type: u ? "text" : "password",
 			className: a,
 			...c
-		}), /* @__PURE__ */ n(e, {
+		}), /* @__PURE__ */ r(t, {
 			type: "button",
 			variant: "ghost",
 			size: "icon-sm",
@@ -22,7 +22,7 @@ var a = i.forwardRef(({ className: a, showLabel: o = "Show password", hideLabel:
 			"aria-label": u ? s : o,
 			"aria-pressed": u,
 			onClick: () => d((e) => !e),
-			children: /* @__PURE__ */ n("span", {
+			children: /* @__PURE__ */ r("span", {
 				"aria-hidden": "true",
 				children: u ? "Hide" : "Show"
 			})
@@ -30,5 +30,4 @@ var a = i.forwardRef(({ className: a, showLabel: o = "Show password", hideLabel:
 	});
 });
 a.displayName = "PasswordInput";
-//#endregion
 export { a as PasswordInput };

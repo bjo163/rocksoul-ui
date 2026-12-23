@@ -33,7 +33,6 @@ The release gate machine-checks this table against the installed package metadat
 | Package | License |
 | --- | --- |
 | @base-ui/react | MIT |
-| @hookform/resolvers | MIT |
 | @shadcn/react | MIT |
 | class-variance-authority | Apache-2.0 |
 | clsx | MIT |
@@ -50,7 +49,6 @@ The release gate machine-checks this table against the installed package metadat
 | tailwind-merge | MIT |
 | tw-animate-css | MIT |
 | vaul | MIT |
-| zod | MIT |
 | @axe-core/playwright | MPL-2.0 |
 | @playwright/test | Apache-2.0 |
 | @storybook/addon-a11y | MIT |

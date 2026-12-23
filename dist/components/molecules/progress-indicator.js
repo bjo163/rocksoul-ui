@@ -1,8 +1,8 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
+import "react";
+import { t as e } from "../../cn-T5aAJ5N8.js";
 import { Progress as t } from "../ui/progress.js";
 import { jsx as n, jsxs as r } from "react/jsx-runtime";
-import "react";
-//#region src/components/molecules/progress-indicator.tsx
+// src/components/molecules/progress-indicator.tsx
 function i({ className: i, label: a, value: o = 0, showValue: s = !1, ...c }) {
 	return /* @__PURE__ */ r("div", {
 		"data-slot": "progress-indicator",
@@ -17,5 +17,4 @@ function i({ className: i, label: a, value: o = 0, showValue: s = !1, ...c }) {
 		})]
 	});
 }
-//#endregion
 export { i as ProgressIndicator };

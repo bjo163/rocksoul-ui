@@ -100,11 +100,11 @@ export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: st
           <li key={`${item.label}-${index}`} className="flex min-w-0 items-center gap-2">
             {index > 0 ? <span className="mw-meta text-muted-foreground" aria-hidden="true">/</span> : null}
             {item.href ? (
-              <NavigationLink href={item.href} className="mw-link min-h-0 truncate font-mono text-[10px] font-bold uppercase text-muted-foreground hover:text-foreground">
+              <NavigationLink href={item.href} className="mw-link mw-meta min-h-0 truncate font-bold! tracking-normal! text-muted-foreground hover:text-foreground">
                 {item.label}
               </NavigationLink>
             ) : (
-              <span className="truncate font-mono text-[10px] font-bold uppercase">{item.label}</span>
+              <span className="mw-meta truncate font-bold! tracking-normal!">{item.label}</span>
             )}
           </li>
         ))}
@@ -143,17 +143,17 @@ export function AutoMenu({
             aria-current={item.id === activeId ? "page" : undefined}
             onClick={onNavigate}
             className={cn(
-              "mw-link min-h-9 w-full rounded-[8px] no-underline",
+              "mw-link min-h-9 w-full rounded-lg no-underline",
               compact ? "justify-center px-2" : "justify-center px-2 lg:justify-start lg:px-3",
               item.id === activeId ? "bg-card font-bold text-foreground" : "text-muted-foreground hover:bg-card hover:text-foreground",
             )}
           >
             <span className={cn("mr-2 size-2 rounded-full", item.id === activeId ? "bg-primary" : "bg-unresolved")} aria-hidden="true" />
             {compact ? (
-              <span className="font-mono text-[9px] font-black uppercase">{item.label.slice(0, 2)}</span>
+              <span className="mw-meta font-black! tracking-normal!">{item.label.slice(0, 2)}</span>
             ) : (
               <>
-                <span className="font-mono text-[9px] font-black uppercase lg:hidden">{item.label.slice(0, 2)}</span>
+                <span className="mw-meta font-black! tracking-normal! lg:hidden">{item.label.slice(0, 2)}</span>
                 <span className="hidden text-sm lg:inline">{item.label}</span>
               </>
             )}
@@ -189,7 +189,7 @@ export function NotificationsPanel({
     <Drawer open={open} title="Notifications" onClose={onClose} position="right" footer={<PrimitiveButton variant="secondary" onClick={onClose}>Close</PrimitiveButton>}>
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <p className="mw-meta text-muted-foreground">{notifications.filter((item) => item.state === "unread").length} unread</p>
-        <PrimitiveButton type="button" className="mw-link min-h-0 font-mono text-[10px] font-bold uppercase text-primary" onClick={() => void markAllRead?.()}>Mark all read</PrimitiveButton>
+        <PrimitiveButton type="button" className="mw-link mw-meta min-h-0 font-bold! tracking-normal! text-primary" onClick={() => void markAllRead?.()}>Mark all read</PrimitiveButton>
       </div>
       <div className="grid" data-state={notifications.length ? "unread" : "empty"}>
         {notifications.length ? notifications.map((item) => (
@@ -218,7 +218,7 @@ export function UserMenu({ name, role }: { name: string; role: string }) {
         <Avatar label={name} size="sm" />
         <span className="hidden text-left xl:block"><span className="block text-xs font-bold">{name}</span><span className="mw-meta block text-muted-foreground">{role}</span></span>
       </summary>
-      <div className="absolute right-0 top-[calc(100%+8px)] z-40 w-56 border border-border bg-card p-2 shadow-lg">
+      <div className="absolute right-0 top-full z-40 mt-2 w-56 border border-border bg-card p-2 shadow-lg">
         <NavigationLink href="/profile" className="mw-link w-full px-3 text-sm">Profile</NavigationLink>
         <NavigationLink href="/settings" className="mw-link w-full px-3 text-sm">Settings</NavigationLink>
         <PrimitiveButton type="button" className="mw-link w-full px-3 text-left text-sm text-primary" onClick={() => void actions.onSignOut?.()}>Sign out</PrimitiveButton>
@@ -267,7 +267,7 @@ export function CommandPalette({
       </div>
 
       <p className="mw-meta mt-5 text-muted-foreground">Resources / Auto Menu</p>
-      <div className="mt-3 grid max-h-[40vh] overflow-y-auto border border-border">
+      <div className="mt-3 grid max-h-96 overflow-y-auto border border-border">
         {results.map((item) => (
           <NavigationLink key={item.id} href={item.href} className="grid min-h-14 grid-cols-[1fr_auto] gap-4 border-b border-border p-3 no-underline hover:bg-panel" onClick={onClose}>
             <span>
@@ -303,12 +303,22 @@ export function AppTopbar({
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-panel/95 backdrop-blur" role="banner">
-      <div className="flex min-h-[68px] items-center gap-3 px-3 sm:px-5 lg:px-8">
+      <div className={cn("flex min-h-17 items-center gap-3 px-3 sm:px-5 lg:px-8", backendState !== "online" && "flex-wrap py-2 sm:flex-nowrap sm:py-0")}>
         <IconButton label="Open navigation" className="md:hidden" onClick={onOpenMenu}>≡</IconButton>
         <div className="min-w-0 flex-1"><Breadcrumbs items={breadcrumbs} /></div>
-        <div className="hidden sm:block"><BackendStatus state={backendState} /></div>
+        <div
+          className={cn(
+            backendState === "online"
+              ? "hidden sm:block"
+              : "order-last w-full border-t border-border pt-2 sm:order-none sm:w-auto sm:border-t-0 sm:pt-0",
+          )}
+          role={backendState === "online" ? undefined : "status"}
+          aria-live={backendState === "online" ? undefined : "polite"}
+        >
+          <BackendStatus state={backendState} />
+        </div>
         <IconButton label="Open command palette" aria-keyshortcuts="Control+K Meta+K" onClick={onOpenCommands}>⌘</IconButton>
-        <PrimitiveButton type="button" className="mw-touch relative inline-flex items-center justify-center rounded-full border border-border bg-background px-3 font-mono text-[10px] font-bold uppercase" onClick={onOpenNotifications} aria-label={`Notifications, ${unreadCount} unread`}>
+        <PrimitiveButton type="button" className="mw-touch mw-meta relative inline-flex items-center justify-center rounded-full border border-border bg-background px-3 font-bold! tracking-normal!" onClick={onOpenNotifications} aria-label={`Notifications, ${unreadCount} unread`}>
           {unreadCount || 0}
         </PrimitiveButton>
         <ThemeToggle />
@@ -373,8 +383,8 @@ export function ApplicationShell({
       <a href="#mw-main-content" className="fixed left-3 top-3 z-50 -translate-y-20 bg-primary px-4 py-3 text-sm font-bold text-primary-foreground focus:translate-y-0">Skip to main content</a>
 
       <div className="flex min-h-screen">
-        <aside className={cn("relative hidden shrink-0 border-r border-border bg-panel md:block", compact ? "w-[72px]" : "w-[72px] lg:w-[220px]")} data-state={compact ? "compact" : "expanded"}>
-          <div className="flex min-h-[112px] items-center justify-between border-b border-border px-3">
+        <aside className={cn("relative hidden shrink-0 border-r border-border bg-panel md:block", compact ? "w-18" : "w-18 lg:w-55")} data-state={compact ? "compact" : "expanded"}>
+          <div className="flex min-h-28 items-center justify-between border-b border-border px-3">
             <MoonWitnessBrand compact={compact} subtitle="APPLICATION" className={cn(!compact && "hidden lg:inline-flex")} />
             {!compact ? <MoonWitnessBrand compact className="lg:hidden" /> : null}
             <IconButton label={compact ? "Expand sidebar" : "Compact sidebar"} size="sm" variant="ghost" className="hidden lg:inline-flex" onClick={() => setCompact((value) => !value)}>{compact ? "›" : "‹"}</IconButton>

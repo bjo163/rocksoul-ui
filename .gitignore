@@ -4,6 +4,7 @@ node_modules
 # commit rather than being rebuilt in every consumer installation.
 !dist/
 !dist/**
+dist-playground
 storybook-static
 test-results
 artifacts/audit/

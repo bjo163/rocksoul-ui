@@ -33,12 +33,12 @@ GitHub Issues / PRs
         ↓
 #86 UI-SOT-001
         ↓
-ROCKSOUL-TODO.json / docs / checklists
+../todo/rocksoul-ui.json / docs / checklists
         ↓
 CI artifacts / release evidence
 ```
 
-`ROCKSOUL-TODO.json` is a deterministic machine-readable projection. It is not an independent source of truth.
+`../todo/rocksoul-ui.json` (linked via `ROCKSOUL-REPO.json`) is a deterministic machine-readable projection. It is not an independent source of truth.
 
 ## Canonical chain
 

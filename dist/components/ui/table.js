@@ -1,8 +1,8 @@
 "use client";
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
-//#region src/components/ui/table.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t } from "react/jsx-runtime";
+// src/components/ui/table.tsx
 function n({ className: n, ...r }) {
 	return /* @__PURE__ */ t("div", {
 		"data-slot": "table-container",
@@ -63,5 +63,4 @@ function l({ className: n, ...r }) {
 		...r
 	});
 }
-//#endregion
 export { n as Table, i as TableBody, l as TableCaption, c as TableCell, a as TableFooter, s as TableHead, r as TableHeader, o as TableRow };

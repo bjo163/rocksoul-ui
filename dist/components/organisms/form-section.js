@@ -1,15 +1,15 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { FieldGroup as t, FieldLegend as n, FieldSet as r } from "../ui/field.js";
-import { jsx as i, jsxs as a } from "react/jsx-runtime";
 import "react";
-//#region src/components/organisms/form-section.tsx
+import { FieldGroup as e, FieldLegend as t, FieldSet as n } from "../ui/field.js";
+import { t as r } from "../../cn-T5aAJ5N8.js";
+import { jsx as i, jsxs as a } from "react/jsx-runtime";
+// src/components/organisms/form-section.tsx
 function o({ title: o, description: s, legendVariant: c = "legend", className: l, children: u, ...d }) {
-	return /* @__PURE__ */ a(r, {
+	return /* @__PURE__ */ a(n, {
 		"data-slot": "form-section",
-		className: e("gap-4", l),
+		className: r("gap-4", l),
 		...d,
 		children: [
-			o ? /* @__PURE__ */ i(n, {
+			o ? /* @__PURE__ */ i(t, {
 				variant: c,
 				children: o
 			}) : null,
@@ -17,9 +17,8 @@ function o({ title: o, description: s, legendVariant: c = "legend", className: l
 				className: "-mt-2 text-sm text-muted-foreground",
 				children: s
 			}) : null,
-			/* @__PURE__ */ i(t, { children: u })
+			/* @__PURE__ */ i(e, { children: u })
 		]
 	});
 }
-//#endregion
 export { o as FormSection };

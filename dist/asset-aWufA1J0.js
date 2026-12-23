@@ -1,7 +1,7 @@
-import { t as e } from "./cn-DhjIN-s0.js";
-import { jsx as t, jsxs as n } from "react/jsx-runtime";
-import { createContext as r, useCallback as i, useContext as a, useEffect as o, useState as s } from "react";
-//#region src/contracts/assets-v2.ts
+import { createContext as e, useCallback as t, useContext as n, useEffect as r, useState as i } from "react";
+import { jsx as a, jsxs as o } from "react/jsx-runtime";
+import { t as s } from "./cn-T5aAJ5N8.js";
+// src/contracts/assets-v2.ts
 var c = {
 	repository: "bjo163/rocksoul-assets",
 	ref: "main",
@@ -539,8 +539,7 @@ var c = {
 function v(e, t) {
 	return `${h[e].root}/${t.replace(/^\/+/, "")}`;
 }
-//#endregion
-//#region src/generated/assets-v1.3.ts
+// src/generated/assets-v1.3.ts
 var y = {
 	schemaVersion: 3,
 	version: "1.7.0",
@@ -46052,65 +46051,60 @@ var y = {
 	canonicalFormat: y.canonicalFormat,
 	developerDistribution: c.developerDistribution
 }, S = `https://raw.githubusercontent.com/${c.repository}/${c.commit}`, C = `https://raw.githubusercontent.com/${c.repository}/${c.acceptedMainCommit}`;
-function w(e) {
-	return e.replace(/\/+$/, "");
-}
-function T(e, t) {
+function w(e, t) {
 	if (typeof e == "string") return e;
 	if (e) return t && e[t] ? e[t] : Object.values(e)[0];
 }
+function T(e, t, n = {}) {
+	return w(y.packs[e][n.format ?? "svg"]?.[t], n.size);
+}
 function E(e, t, n = {}) {
-	let r = y.packs[e];
-	return T(r[n.format ?? "svg"]?.[t], n.size);
+	return !!T(e, t, n);
 }
 function D(e, t, n = {}) {
-	return !!E(e, t, n);
-}
-function O(e, t, n = {}) {
-	let r = E(e, t, n);
+	let r = T(e, t, n);
 	if (!r) return;
 	let i = (n.rootMode ?? "repository") === "moonwitness" ? r.replace(/^moonwitness\//, "") : r;
-	return `${w(n.baseUrl ?? S)}/${i}`;
+	return `${(n.baseUrl ?? S).replace(/\/+$/, "")}/${i}`;
 }
-//#endregion
-//#region src/components/asset-provider.tsx
-var k = "/assets", A = r(k);
-function j(e) {
+// src/components/asset-provider.tsx
+var O = "/assets", k = e(O);
+function A(e) {
 	return e.replace(/\/+$/, "");
 }
-function M({ baseUrl: e = k, children: n }) {
-	return /* @__PURE__ */ t(A.Provider, {
-		value: j(e),
-		children: n
+function j({ baseUrl: e = O, children: t }) {
+	return /* @__PURE__ */ a(k.Provider, {
+		value: A(e),
+		children: t
 	});
 }
-function N() {
-	return a(A);
+function M() {
+	return n(k);
 }
-function P(e, t, n) {
-	return `${j(e)}/${v(t, n)}`;
+function N(e, t, n) {
+	return `${A(e)}/${v(t, n)}`;
 }
-function F({ pack: e, file: n, alt: r, ...i }) {
-	let a = N();
-	return /* @__PURE__ */ t("img", {
-		src: P(a, e, n),
-		alt: r,
-		...i
+function P({ pack: e, file: t, alt: n, ...r }) {
+	let i = M();
+	return /* @__PURE__ */ a("img", {
+		src: N(i, e, t),
+		alt: n,
+		...r
 	});
 }
-function I({ pack: e, assetId: n, format: r = "svg", size: i, baseUrl: a = S, rootMode: c = "repository", alt: l, ...u }) {
-	let d = O(e, n, {
-		format: r,
-		size: i,
-		baseUrl: a,
+function F({ pack: e, assetId: t, format: n = "svg", size: o, baseUrl: s = S, rootMode: c = "repository", alt: l, ...u }) {
+	let d = D(e, t, {
+		format: n,
+		size: o,
+		baseUrl: s,
 		rootMode: c
-	}), f = O(e, n, {
-		format: r,
-		size: i,
-		baseUrl: k,
+	}), f = D(e, t, {
+		format: n,
+		size: o,
+		baseUrl: O,
 		rootMode: c
-	}), [p, m] = s(d);
-	return o(() => m(d), [d]), p ? /* @__PURE__ */ t("img", {
+	}), [p, m] = i(d);
+	return r(() => m(d), [d]), p ? /* @__PURE__ */ a("img", {
 		src: p,
 		alt: l,
 		...u,
@@ -46119,62 +46113,62 @@ function I({ pack: e, assetId: n, format: r = "svg", size: i, baseUrl: a = S, ro
 		}
 	}) : null;
 }
-function L({ src: e, fallbackSrc: n, alt: r, ...i }) {
-	let [a, c] = s(e);
-	return o(() => c(e), [e]), /* @__PURE__ */ t("img", {
-		src: a,
-		alt: r,
-		...i,
+function I({ src: e, fallbackSrc: t, alt: n, ...o }) {
+	let [s, c] = i(e);
+	return r(() => c(e), [e]), /* @__PURE__ */ a("img", {
+		src: s,
+		alt: n,
+		...o,
 		onError: (e) => {
-			n && a !== n && c(n), i.onError?.(e);
+			t && s !== t && c(t), o.onError?.(e);
 		}
 	});
 }
-function R({ status: e, label: r = e, className: i }) {
-	return /* @__PURE__ */ n("span", {
-		className: i,
-		children: [/* @__PURE__ */ t(F, {
+function L({ status: e, label: t = e, className: n }) {
+	return /* @__PURE__ */ o("span", {
+		className: n,
+		children: [/* @__PURE__ */ a(P, {
 			pack: "badge-status",
 			file: `svg/${e}.svg`,
 			alt: "",
 			"aria-hidden": "true"
-		}), /* @__PURE__ */ t("span", {
+		}), /* @__PURE__ */ a("span", {
 			className: "sr-only",
-			children: r
+			children: t
 		})]
 	});
 }
-function z({ alt: e = "Person", className: n }) {
-	return /* @__PURE__ */ t(I, {
+function R({ alt: e = "Person", className: t }) {
+	return /* @__PURE__ */ a(F, {
 		pack: "product-icons",
 		assetId: "person",
 		alt: e,
+		className: t
+	});
+}
+function z({ persona: e, alt: t, className: n }) {
+	return /* @__PURE__ */ a(P, {
+		pack: "persona-avatar",
+		file: `svg/${e}.svg`,
+		alt: t,
 		className: n
 	});
 }
-function B({ persona: e, alt: n, className: r }) {
-	return /* @__PURE__ */ t(F, {
-		pack: "persona-avatar",
-		file: `svg/${e}.svg`,
-		alt: n,
-		className: r
-	});
-}
-function V({ enabled: e = !1, volume: t = .35, format: n = "ogg" } = {}) {
-	let r = N();
-	return i((i) => {
+function B({ enabled: e = !1, volume: n = .35, format: r = "ogg" } = {}) {
+	let i = M();
+	return t((t) => {
 		if (!e || typeof Audio > "u") return;
-		let a = `${j(r)}/sfx/generated/${i}.${n}`, o = new Audio(a);
-		o.volume = Math.max(0, Math.min(1, t)), o.play().catch(() => void 0);
+		let a = `${A(i)}/sfx/generated/${t}.${r}`, o = new Audio(a);
+		o.volume = Math.max(0, Math.min(1, n)), o.play().catch(() => void 0);
 	}, [
-		r,
+		i,
 		e,
-		n,
-		t
+		r,
+		n
 	]);
 }
-var H = {
-	localMirrorBase: k,
+var V = {
+	localMirrorBase: O,
 	registryRepositoryBase: S,
 	packCount: Object.keys(h).length,
 	preferSvgInProductUi: !0,
@@ -46187,31 +46181,29 @@ var H = {
 	],
 	sfxOptInOnly: !0
 };
-//#endregion
-//#region src/components/ui/asset.tsx
-function U({ className: n, pack: r, file: i, alt: a, ...o }) {
-	return /* @__PURE__ */ t(F, {
+// src/components/ui/asset.tsx
+function H({ className: e, pack: t, file: n, alt: r, ...i }) {
+	return /* @__PURE__ */ a(P, {
 		"data-slot": "asset",
-		pack: r,
-		file: i,
-		alt: a,
-		className: e("max-w-full object-contain", n),
-		...o
+		pack: t,
+		file: n,
+		alt: r,
+		className: s("max-w-full object-contain", e),
+		...i
 	});
 }
-function W({ className: n, pack: r, assetId: i, format: a, size: o, baseUrl: s, rootMode: c, alt: l, ...u }) {
-	return /* @__PURE__ */ t(I, {
+function U({ className: e, pack: t, assetId: n, format: r, size: i, baseUrl: o, rootMode: c, alt: l, ...u }) {
+	return /* @__PURE__ */ a(F, {
 		"data-slot": "registry-asset",
-		pack: r,
-		assetId: i,
-		format: a,
-		size: o,
-		baseUrl: s,
+		pack: t,
+		assetId: n,
+		format: r,
+		size: i,
+		baseUrl: o,
 		rootMode: c,
 		alt: l,
-		className: e("max-w-full object-contain", n),
+		className: s("max-w-full object-contain", e),
 		...u
 	});
 }
-//#endregion
-export { p as A, h as C, u as D, l as E, d as O, g as S, c as T, D as _, z as a, O as b, L as c, P as d, N as f, x as g, S as h, M as i, m as j, f as k, R as l, C as m, W as n, B as o, V as p, F as r, I as s, U as t, H as u, b as v, v as w, _ as x, E as y };
+export { p as A, h as C, u as D, l as E, d as O, g as S, c as T, E as _, R as a, D as b, I as c, N as d, M as f, x as g, S as h, j as i, m as j, f as k, L as l, C as m, U as n, z as o, B as p, P as r, F as s, H as t, V as u, b as v, v as w, _ as x, T as y };

@@ -1,0 +1,18 @@
+# Default repository owner for @rocksoul/ui
+* @bjo163
+
+# Governance, CI, and release contracts
+/.github/ @bjo163
+/ROCKSOUL-REPO.json @bjo163
+/package.json @bjo163
+/package-lock.json @bjo163
+/THIRD-PARTY-NOTICES.md @bjo163
+/config/ @bjo163
+/scripts/ @bjo163
+
+# Foundation tokens, public surface, and generated assets
+/src/foundation/ @bjo163
+/src/contracts/ @bjo163
+/src/components/ @bjo163
+/public/ @bjo163
+/docs/ui-component-inventory.json @bjo163

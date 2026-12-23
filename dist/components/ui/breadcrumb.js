@@ -1,40 +1,40 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { ChevronRight as t, MoreHorizontal as n } from "./icons.js";
-import { jsx as r, jsxs as i } from "react/jsx-runtime";
 import "react";
-import { Slot as a } from "radix-ui";
-//#region src/components/ui/breadcrumb.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { ChevronRight as t, MoreHorizontal as n } from "./icons.js";
+import { Slot as r } from "radix-ui";
+import { jsx as i, jsxs as a } from "react/jsx-runtime";
+// src/components/ui/breadcrumb.tsx
 function o({ ...e }) {
-	return /* @__PURE__ */ r("nav", {
+	return /* @__PURE__ */ i("nav", {
 		"aria-label": "breadcrumb",
 		"data-slot": "breadcrumb",
 		...e
 	});
 }
 function s({ className: t, ...n }) {
-	return /* @__PURE__ */ r("ol", {
+	return /* @__PURE__ */ i("ol", {
 		"data-slot": "breadcrumb-list",
 		className: e("flex flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5", t),
 		...n
 	});
 }
 function c({ className: t, ...n }) {
-	return /* @__PURE__ */ r("li", {
+	return /* @__PURE__ */ i("li", {
 		"data-slot": "breadcrumb-item",
 		className: e("inline-flex items-center gap-1.5", t),
 		...n
 	});
 }
-function l({ asChild: t, className: n, ...i }) {
-	let o = t ? a.Root : "a";
-	return /* @__PURE__ */ r(o, {
+function l({ asChild: t, className: n, ...a }) {
+	let o = t ? r.Root : "a";
+	return /* @__PURE__ */ i(o, {
 		"data-slot": "breadcrumb-link",
 		className: e("transition-colors hover:text-foreground", n),
-		...i
+		...a
 	});
 }
 function u({ className: t, ...n }) {
-	return /* @__PURE__ */ r("span", {
+	return /* @__PURE__ */ i("span", {
 		"data-slot": "breadcrumb-page",
 		role: "link",
 		"aria-disabled": "true",
@@ -43,28 +43,27 @@ function u({ className: t, ...n }) {
 		...n
 	});
 }
-function d({ children: n, className: i, ...a }) {
-	return /* @__PURE__ */ r("li", {
+function d({ children: n, className: r, ...a }) {
+	return /* @__PURE__ */ i("li", {
 		"data-slot": "breadcrumb-separator",
 		role: "presentation",
 		"aria-hidden": "true",
-		className: e("[&>svg]:size-3.5", i),
+		className: e("[&>svg]:size-3.5", r),
 		...a,
-		children: n ?? /* @__PURE__ */ r(t, {})
+		children: n ?? /* @__PURE__ */ i(t, {})
 	});
 }
-function f({ className: t, ...a }) {
-	return /* @__PURE__ */ i("span", {
+function f({ className: t, ...r }) {
+	return /* @__PURE__ */ a("span", {
 		"data-slot": "breadcrumb-ellipsis",
 		role: "presentation",
 		"aria-hidden": "true",
 		className: e("flex size-9 items-center justify-center", t),
-		...a,
-		children: [/* @__PURE__ */ r(n, { className: "size-4" }), /* @__PURE__ */ r("span", {
+		...r,
+		children: [/* @__PURE__ */ i(n, { className: "size-4" }), /* @__PURE__ */ i("span", {
 			className: "sr-only",
 			children: "More"
 		})]
 	});
 }
-//#endregion
 export { o as Breadcrumb, f as BreadcrumbEllipsis, c as BreadcrumbItem, l as BreadcrumbLink, s as BreadcrumbList, u as BreadcrumbPage, d as BreadcrumbSeparator };

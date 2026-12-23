@@ -1,7 +1,7 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
-//#region src/components/ui/card.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t } from "react/jsx-runtime";
+// src/components/ui/card.tsx
 function n({ className: n, ...r }) {
 	return /* @__PURE__ */ t("div", {
 		"data-slot": "card",
@@ -51,5 +51,4 @@ function c({ className: n, ...r }) {
 		...r
 	});
 }
-//#endregion
 export { n as Card, o as CardAction, s as CardContent, a as CardDescription, c as CardFooter, r as CardHeader, i as CardTitle };

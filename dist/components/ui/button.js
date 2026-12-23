@@ -1,10 +1,10 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
+import { cva as e } from "class-variance-authority";
+import { t } from "../../cn-T5aAJ5N8.js";
 import { Slot as n } from "radix-ui";
-import { cva as r } from "class-variance-authority";
-//#region src/components/ui/button.tsx
-var i = r("inline-flex shrink-0 items-center justify-center gap-2 rounded-none text-sm font-mono font-bold uppercase tracking-widest whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", {
+import { jsx as r } from "react/jsx-runtime";
+// src/components/ui/button.tsx
+var i = e("inline-flex shrink-0 items-center justify-center gap-2 rounded-none text-sm font-mono font-bold uppercase tracking-widest whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", {
 	variants: {
 		variant: {
 			default: "bg-primary text-primary-foreground hover:bg-primary/90",
@@ -30,19 +30,18 @@ var i = r("inline-flex shrink-0 items-center justify-center gap-2 rounded-none t
 		size: "default"
 	}
 }), a = /(?:^|\s)bg-(?:background|card|panel)(?:\s|$)/;
-function o({ className: r, variant: o = "default", size: s = "default", asChild: c = !1, type: l, ...u }) {
-	let d = c ? n.Root : "button", f = o === "default" && a.test(r ?? "");
-	return /* @__PURE__ */ t(d, {
+function o({ className: e, variant: o = "default", size: s = "default", asChild: c = !1, type: l, ...u }) {
+	let d = c ? n.Root : "button", f = o === "default" && a.test(e ?? "");
+	return /* @__PURE__ */ r(d, {
 		"data-slot": "button",
 		"data-variant": o,
 		"data-size": s,
 		type: l ?? (c ? void 0 : "button"),
-		className: e(i({
+		className: t(i({
 			variant: o,
 			size: s
-		}), f && "text-foreground", r),
+		}), f && "text-foreground", e),
 		...u
 	});
 }
-//#endregion
 export { o as Button, i as buttonVariants };

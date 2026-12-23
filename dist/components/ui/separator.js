@@ -1,11 +1,11 @@
 "use client";
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
-import { Separator as n } from "radix-ui";
-//#region src/components/ui/separator.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { Separator as t } from "radix-ui";
+import { jsx as n } from "react/jsx-runtime";
+// src/components/ui/separator.tsx
 function r({ className: r, orientation: i = "horizontal", decorative: a = !0, ...o }) {
-	return /* @__PURE__ */ t(n.Root, {
+	return /* @__PURE__ */ n(t.Root, {
 		"data-slot": "separator",
 		decorative: a,
 		orientation: i,
@@ -13,5 +13,4 @@ function r({ className: r, orientation: i = "horizontal", decorative: a = !0, ..
 		...o
 	});
 }
-//#endregion
 export { r as Separator };

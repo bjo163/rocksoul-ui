@@ -100,7 +100,7 @@ Checklist implementasi design system RockSoul dari audit sampai penghapusan `com
 ### Forms and filtering
 
 - [x] Build `FilterBar` dengan typed descriptors, active state, reset, actions, dan responsive wrapping.
-- [x] Build generic `FilterGroup` dan `DateRangePicker`; `FormSection` dan `FormFooter` tetap menjadi organism tindak lanjut.
+- [x] Build generic `FilterGroup` dan `DateRangePicker` serta organism `FormSection` dan `FormFooter`.
 - [x] Definisikan desktop/mobile filter behavior.
 - [x] Simpan query serialization di `apps/web` melalui `?q=` state in the correlation feature.
 
@@ -112,9 +112,9 @@ Checklist implementasi design system RockSoul dari audit sampai penghapusan `com
 
 ## Phase 7 — Templates
 
-- [x] Build generic `AppShell` dan `PageHeader`; `AuthLayout`, `ListPage`, `DetailPage`, `DashboardPage`, dan `SplitViewPage` tetap queued templates.
+- [x] Build generic `AppShell`, `PageHeader`, `AuthLayout`, `ListPage`, `DetailPage`, dan `DashboardPage`; `SplitViewPage` sudah diimplementasikan lokal di `page-templates.tsx` namun menunggu persetujuan export public API.
 - [x] Definisikan content, loading, error, empty, dan permission slots.
-- [x] Simpan routes dan data loaders di `apps/web`; API code lives under `src/features/correlation` and AWS route definitions remain in the consumer.
+- [x] Simpan routes dan data loaders di repo consumer (`rocksoul-legend`, `rocksoul-superhero`, `rocksoul-jizz/apps/web`, `rocksoul-mftl/apps/web`).
 - [x] Verifikasi desktop, tablet, dan mobile.
 
 ## Phase 8 — RockSoul brand layer

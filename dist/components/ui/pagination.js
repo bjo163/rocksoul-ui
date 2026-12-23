@@ -1,9 +1,9 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
+import "react";
+import { t as e } from "../../cn-T5aAJ5N8.js";
 import { ChevronLeftIcon as t, ChevronRight as n, MoreHorizontal as r } from "./icons.js";
 import { buttonVariants as i } from "./button.js";
 import { jsx as a, jsxs as o } from "react/jsx-runtime";
-import "react";
-//#region src/components/ui/pagination.tsx
+// src/components/ui/pagination.tsx
 function s({ className: t, ...n }) {
 	return /* @__PURE__ */ a("nav", {
 		role: "navigation",
@@ -74,5 +74,4 @@ function p({ className: t, ...n }) {
 		})]
 	});
 }
-//#endregion
 export { s as Pagination, c as PaginationContent, p as PaginationEllipsis, l as PaginationItem, u as PaginationLink, f as PaginationNext, d as PaginationPrevious };

@@ -1,8 +1,8 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
+import "react";
+import { t as e } from "../../cn-T5aAJ5N8.js";
 import { PageHeader as t } from "./page-layout.js";
 import { jsx as n, jsxs as r } from "react/jsx-runtime";
-import "react";
-//#region src/components/templates/page-templates.tsx
+// src/components/templates/page-templates.tsx
 function i({ children: t, logo: i, title: a, description: o, footer: s, className: c }) {
 	return /* @__PURE__ */ n("main", {
 		"data-slot": "auth-layout",
@@ -73,5 +73,4 @@ function c(e) {
 		...e
 	});
 }
-//#endregion
 export { i as AuthLayout, c as DashboardPage, s as DetailPage, o as ListPage, a as TemplateFrame };

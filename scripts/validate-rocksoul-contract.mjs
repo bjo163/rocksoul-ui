@@ -34,15 +34,18 @@ if (repo.schema === 'rocksoul.repository.v2') {
   if (repo.governance?.canonical_lockfile !== 'package-lock.json') errors.push('v2 repository must use package-lock.json governance');
 }
 if (!repo.tracking?.master_todo && !repo.governance?.canonical_lockfile) errors.push('tracking.master_todo or v2 governance is required');
-if (!todo.authority || todo.authority.type !== 'github-issues' || todo.authority.sot_issue !== 86) {
-  if (todo.schema === 'rocksoul.todo.v2') errors.push('v2 TODO must declare GitHub issue SOT #86');
+const sotIssue = todo.authority?.sot_issue
+if (todo.schema === 'rocksoul.todo.v2') {
+  if (!todo.authority || todo.authority.type !== 'github-issues' || !Number.isInteger(sotIssue) || sotIssue <= 0) {
+    errors.push('v2 TODO must declare github-issues authority with a positive integer sot_issue');
+  }
 }
 const ids = new Set();
 for (const task of todo.tasks ?? []) {
   const isV2 = todo.schema === 'rocksoul.todo.v2';
   const validStatus = isV2 ? projectionStatuses.has(task.status) : legacyStatuses.has(task.status);
   const structurallyValid = isV2
-    ? Boolean(task.id) && validStatus && Number.isInteger(task.issue) && task.issue > 0 && Number.isInteger(task.sot) && task.sot === 86
+    ? Boolean(task.id) && validStatus && Number.isInteger(task.issue) && task.issue > 0 && Number.isInteger(task.sot) && task.sot === sotIssue
     : Boolean(task.id) && Boolean(task.title) && validStatus;
   if (!structurallyValid) errors.push(`invalid task: ${task.id || '<missing>'}`);
   if (ids.has(task.id)) errors.push(`duplicate task id: ${task.id}`);

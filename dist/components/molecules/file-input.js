@@ -1,15 +1,14 @@
-import { Input as e } from "../ui/input.js";
-import { jsx as t } from "react/jsx-runtime";
-import * as n from "react";
-//#region src/components/molecules/file-input.tsx
-var r = n.forwardRef(({ className: n, accept: r, multiple: i, ...a }, o) => /* @__PURE__ */ t(e, {
+import * as e from "react";
+import { Input as t } from "../ui/input.js";
+import { jsx as n } from "react/jsx-runtime";
+// src/components/molecules/file-input.tsx
+var r = e.forwardRef(({ className: e, accept: r, multiple: i, ...a }, o) => /* @__PURE__ */ n(t, {
 	ref: o,
 	type: "file",
 	accept: r,
 	multiple: i,
-	className: n,
+	className: e,
 	...a
 }));
 r.displayName = "FileInput";
-//#endregion
 export { r as FileInput };

@@ -1,12 +1,11 @@
 "use client";
-import { jsx as e } from "react/jsx-runtime";
-import { AspectRatio as t } from "radix-ui";
-//#region src/components/ui/aspect-ratio.tsx
+import { AspectRatio as e } from "radix-ui";
+import { jsx as t } from "react/jsx-runtime";
+// src/components/ui/aspect-ratio.tsx
 function n({ ...n }) {
-	return /* @__PURE__ */ e(t.Root, {
+	return /* @__PURE__ */ t(e.Root, {
 		"data-slot": "aspect-ratio",
 		...n
 	});
 }
-//#endregion
 export { n as AspectRatio };

@@ -1,50 +1,50 @@
 "use client";
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { ArrowLeft as t, ArrowRight as n } from "./icons.js";
-import { Button as r } from "./button.js";
-import { jsx as i, jsxs as a } from "react/jsx-runtime";
-import * as o from "react";
-import s from "embla-carousel-react";
-//#region src/components/ui/carousel.tsx
-var c = o.createContext(null);
+import * as e from "react";
+import { t } from "../../cn-T5aAJ5N8.js";
+import n from "embla-carousel-react";
+import { ArrowLeft as r, ArrowRight as i } from "./icons.js";
+import { Button as a } from "./button.js";
+import { jsx as o, jsxs as s } from "react/jsx-runtime";
+// src/components/ui/carousel.tsx
+var c = e.createContext(null);
 function l() {
-	let e = o.useContext(c);
-	if (!e) throw Error("useCarousel must be used within a <Carousel />");
-	return e;
+	let t = e.useContext(c);
+	if (!t) throw Error("useCarousel must be used within a <Carousel />");
+	return t;
 }
-function u({ orientation: t = "horizontal", opts: n, setApi: r, plugins: a, className: l, children: u, ...d }) {
-	let [f, p] = s({
-		...n,
-		axis: t === "horizontal" ? "x" : "y"
-	}, a), [m, h] = o.useState(!1), [g, _] = o.useState(!1), v = o.useCallback((e) => {
+function u({ orientation: r = "horizontal", opts: i, setApi: a, plugins: s, className: l, children: u, ...d }) {
+	let [f, p] = n({
+		...i,
+		axis: r === "horizontal" ? "x" : "y"
+	}, s), [m, h] = e.useState(!1), [g, _] = e.useState(!1), v = e.useCallback((e) => {
 		e && (h(e.canScrollPrev()), _(e.canScrollNext()));
-	}, []), y = o.useCallback(() => {
+	}, []), y = e.useCallback(() => {
 		p?.scrollPrev();
-	}, [p]), b = o.useCallback(() => {
+	}, [p]), b = e.useCallback(() => {
 		p?.scrollNext();
-	}, [p]), x = o.useCallback((e) => {
+	}, [p]), x = e.useCallback((e) => {
 		e.key === "ArrowLeft" ? (e.preventDefault(), y()) : e.key === "ArrowRight" && (e.preventDefault(), b());
 	}, [y, b]);
-	return o.useEffect(() => {
-		p && r && r(p);
-	}, [p, r]), o.useEffect(() => {
+	return e.useEffect(() => {
+		p && a && a(p);
+	}, [p, a]), e.useEffect(() => {
 		if (p) return v(p), p.on("reInit", v), p.on("select", v), () => {
 			p?.off("select", v);
 		};
-	}, [p, v]), /* @__PURE__ */ i(c.Provider, {
+	}, [p, v]), /* @__PURE__ */ o(c.Provider, {
 		value: {
 			carouselRef: f,
 			api: p,
-			opts: n,
-			orientation: t || (n?.axis === "y" ? "vertical" : "horizontal"),
+			opts: i,
+			orientation: r || (i?.axis === "y" ? "vertical" : "horizontal"),
 			scrollPrev: y,
 			scrollNext: b,
 			canScrollPrev: m,
 			canScrollNext: g
 		},
-		children: /* @__PURE__ */ i("div", {
+		children: /* @__PURE__ */ o("div", {
 			onKeyDownCapture: x,
-			className: e("relative", l),
+			className: t("relative", l),
 			role: "region",
 			"aria-roledescription": "carousel",
 			"data-slot": "carousel",
@@ -53,59 +53,58 @@ function u({ orientation: t = "horizontal", opts: n, setApi: r, plugins: a, clas
 		})
 	});
 }
-function d({ className: t, ...n }) {
-	let { carouselRef: r, orientation: a } = l();
-	return /* @__PURE__ */ i("div", {
+function d({ className: e, ...n }) {
+	let { carouselRef: r, orientation: i } = l();
+	return /* @__PURE__ */ o("div", {
 		ref: r,
 		className: "overflow-hidden",
 		"data-slot": "carousel-content",
-		children: /* @__PURE__ */ i("div", {
-			className: e("flex", a === "horizontal" ? "-ml-4" : "-mt-4 flex-col", t),
+		children: /* @__PURE__ */ o("div", {
+			className: t("flex", i === "horizontal" ? "-ml-4" : "-mt-4 flex-col", e),
 			...n
 		})
 	});
 }
-function f({ className: t, ...n }) {
+function f({ className: e, ...n }) {
 	let { orientation: r } = l();
-	return /* @__PURE__ */ i("div", {
+	return /* @__PURE__ */ o("div", {
 		role: "group",
 		"aria-roledescription": "slide",
 		"data-slot": "carousel-item",
-		className: e("min-w-0 shrink-0 grow-0 basis-full", r === "horizontal" ? "pl-4" : "pt-4", t),
+		className: t("min-w-0 shrink-0 grow-0 basis-full", r === "horizontal" ? "pl-4" : "pt-4", e),
 		...n
 	});
 }
-function p({ className: n, variant: o = "outline", size: s = "icon", ...c }) {
+function p({ className: e, variant: n = "outline", size: i = "icon", ...c }) {
 	let { orientation: u, scrollPrev: d, canScrollPrev: f } = l();
-	return /* @__PURE__ */ a(r, {
+	return /* @__PURE__ */ s(a, {
 		"data-slot": "carousel-previous",
-		variant: o,
-		size: s,
-		className: e("absolute size-8 rounded-full", u === "horizontal" ? "top-1/2 -left-12 -translate-y-1/2" : "-top-12 left-1/2 -translate-x-1/2 rotate-90", n),
+		variant: n,
+		size: i,
+		className: t("absolute size-8 rounded-full", u === "horizontal" ? "top-1/2 -left-12 -translate-y-1/2" : "-top-12 left-1/2 -translate-x-1/2 rotate-90", e),
 		disabled: !f,
 		onClick: d,
 		...c,
-		children: [/* @__PURE__ */ i(t, {}), /* @__PURE__ */ i("span", {
+		children: [/* @__PURE__ */ o(r, {}), /* @__PURE__ */ o("span", {
 			className: "sr-only",
 			children: "Previous slide"
 		})]
 	});
 }
-function m({ className: t, variant: o = "outline", size: s = "icon", ...c }) {
+function m({ className: e, variant: n = "outline", size: r = "icon", ...c }) {
 	let { orientation: u, scrollNext: d, canScrollNext: f } = l();
-	return /* @__PURE__ */ a(r, {
+	return /* @__PURE__ */ s(a, {
 		"data-slot": "carousel-next",
-		variant: o,
-		size: s,
-		className: e("absolute size-8 rounded-full", u === "horizontal" ? "top-1/2 -right-12 -translate-y-1/2" : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90", t),
+		variant: n,
+		size: r,
+		className: t("absolute size-8 rounded-full", u === "horizontal" ? "top-1/2 -right-12 -translate-y-1/2" : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90", e),
 		disabled: !f,
 		onClick: d,
 		...c,
-		children: [/* @__PURE__ */ i(n, {}), /* @__PURE__ */ i("span", {
+		children: [/* @__PURE__ */ o(i, {}), /* @__PURE__ */ o("span", {
 			className: "sr-only",
 			children: "Next slide"
 		})]
 	});
 }
-//#endregion
 export { u as Carousel, d as CarouselContent, f as CarouselItem, m as CarouselNext, p as CarouselPrevious };

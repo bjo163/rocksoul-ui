@@ -1,5 +1,5 @@
 import { Fragment as e, jsx as t, jsxs as n } from "react/jsx-runtime";
-//#region src/components/ui/icons.tsx
+// src/components/ui/icons.tsx
 function r(e) {
 	return function(n) {
 		return /* @__PURE__ */ t("svg", {
@@ -65,5 +65,4 @@ var i = r(/* @__PURE__ */ t(e, { children: /* @__PURE__ */ t("path", { d: "m6 9 
 	cy: "10",
 	r: "6"
 }), /* @__PURE__ */ t("path", { d: "m15 15 6 6" })] }));
-//#endregion
 export { p as ArrowDownIcon, d as ArrowLeft, f as ArrowRight, _ as CheckIcon, i as ChevronDownIcon, o as ChevronLeftIcon, s as ChevronRight, s as ChevronRightIcon, a as ChevronUpIcon, v as CircleCheckIcon, u as CircleIcon, g as GripVerticalIcon, y as InfoIcon, b as Loader2Icon, l as MinusIcon, m as MoreHorizontal, m as MoreHorizontalIcon, x as OctagonXIcon, h as PanelLeftIcon, C as SearchIcon, S as TriangleAlertIcon, c as XIcon };

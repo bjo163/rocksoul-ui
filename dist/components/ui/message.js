@@ -1,7 +1,7 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
-//#region src/components/ui/message.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t } from "react/jsx-runtime";
+// src/components/ui/message.tsx
 function n({ className: n, ...r }) {
 	return /* @__PURE__ */ t("div", {
 		"data-slot": "message-group",
@@ -45,5 +45,4 @@ function s({ className: n, ...r }) {
 		...r
 	});
 }
-//#endregion
 export { r as Message, i as MessageAvatar, a as MessageContent, s as MessageFooter, n as MessageGroup, o as MessageHeader };

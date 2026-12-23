@@ -2,7 +2,15 @@
 
 ## Unreleased
 
-Changes targeting the next release only. Release-specific changes move here automatically when the version is cut.
+- chore(deps): remove unused `zod` and `@hookform/resolvers` runtime dependencies
+- fix(form): check `FormFieldContext`/`FormItemContext`/`useFormContext` before accessing field state
+- fix(shell): keep `BackendStatus` visible on mobile when `degraded`/`offline` and clear 14 legacy design-value findings in `application-shell.tsx`
+- fix(audits): make `audit:consumer`, `audit:adapters`, and `audit:todo-projection` workspace-aware, fix canonical gate/task comparison, and remove Windows `DEP0190` warning
+- fix(package): restore `molecules`/`organisms`/`templates` subpath exports, `sideEffects`, `peerDependencies`, `main`, and `style` accidentally dropped on `dev`
+- fix(build): isolate `build:playground` output to `dist-playground/` so it no longer overwrites tracked library `dist/`
+- test(ui): merge `src/tests/` into `src/test/` and add stories/tests for `SimplePagination`, `AuthLayout`/`ListPage`/`DetailPage`/`DashboardPage`, `Brand`, `DomainRecordSummary`, `WorkflowStrip`, `WebStats`, and `ObservatoryFooter`
+- test(visual): refresh intentional visual baselines for mobile degraded `BackendStatus` and canonical `mw-meta` token typography in `application-shell.tsx`
+- chore(governance): add `.gitattributes`, `.editorconfig`, `.nvmrc`, `CONTRIBUTING.md`, `SECURITY.md`, `CODEOWNERS`, PR template, and bug report template
 
 ## v0.15.1
 
@@ -11,13 +19,11 @@ Changes targeting the next release only. Release-specific changes move here auto
 
 ## v0.15.0
 
-- test
 - docs(governance): publish GitHub issue SOT entrypoint
 - chore(governance): make GitHub issue graph the TODO source of truth
 - chore(dist): synchronize generated delivery artifacts
 - feat(compat): add fail-closed Visual System V2 contract handshake
 - fix(ci): make generated-dist gate release-authoritative
-- chore(dist): synchronize generated delivery artifacts
 - feat(corpus): establish Visual Golden Corpus foundation
 - docs(v2): add Visual System 2.0 migration guide
 - fix(ci): close promoted-main release chain

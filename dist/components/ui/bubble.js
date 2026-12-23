@@ -1,17 +1,17 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
+import { cva as e } from "class-variance-authority";
+import { t } from "../../cn-T5aAJ5N8.js";
 import { Slot as n } from "radix-ui";
-import { cva as r } from "class-variance-authority";
-//#region src/components/ui/bubble.tsx
-function i({ className: n, ...r }) {
-	return /* @__PURE__ */ t("div", {
+import { jsx as r } from "react/jsx-runtime";
+// src/components/ui/bubble.tsx
+function i({ className: e, ...n }) {
+	return /* @__PURE__ */ r("div", {
 		"data-slot": "bubble-group",
-		className: e("flex min-w-0 flex-col gap-2", n),
-		...r
+		className: t("flex min-w-0 flex-col gap-2", e),
+		...n
 	});
 }
-var a = r("group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full", {
+var a = e("group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full", {
 	variants: { variant: {
 		default: "*:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80",
 		secondary: "*:data-[slot=bubble-content]:bg-secondary *:data-[slot=bubble-content]:text-secondary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
@@ -23,24 +23,24 @@ var a = r("group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 g
 	} },
 	defaultVariants: { variant: "default" }
 });
-function o({ variant: n = "default", align: r = "start", className: i, ...o }) {
-	return /* @__PURE__ */ t("div", {
+function o({ variant: e = "default", align: n = "start", className: i, ...o }) {
+	return /* @__PURE__ */ r("div", {
 		"data-slot": "bubble",
-		"data-variant": n,
-		"data-align": r,
-		className: e(a({ variant: n }), i),
+		"data-variant": e,
+		"data-align": n,
+		className: t(a({ variant: e }), i),
 		...o
 	});
 }
-function s({ asChild: r = !1, className: i, ...a }) {
-	let o = r ? n.Root : "div";
-	return /* @__PURE__ */ t(o, {
+function s({ asChild: e = !1, className: i, ...a }) {
+	let o = e ? n.Root : "div";
+	return /* @__PURE__ */ r(o, {
 		"data-slot": "bubble-content",
-		className: e("w-fit max-w-full min-w-0 overflow-hidden rounded-none border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-3 [button,a]:focus-visible:ring-ring/50", i),
+		className: t("w-fit max-w-full min-w-0 overflow-hidden rounded-none border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-3 [button,a]:focus-visible:ring-ring/50", i),
 		...a
 	});
 }
-var c = r("absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm ring-3 ring-card has-[button]:p-0", {
+var c = e("absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm ring-3 ring-card has-[button]:p-0", {
 	variants: {
 		side: {
 			top: "top-0 -translate-y-3/4",
@@ -56,17 +56,16 @@ var c = r("absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 r
 		align: "end"
 	}
 });
-function l({ side: n = "bottom", align: r = "end", className: i, ...a }) {
-	return /* @__PURE__ */ t("div", {
+function l({ side: e = "bottom", align: n = "end", className: i, ...a }) {
+	return /* @__PURE__ */ r("div", {
 		"data-slot": "bubble-reactions",
-		"data-align": r,
-		"data-side": n,
-		className: e(c({
-			side: n,
-			align: r
+		"data-align": n,
+		"data-side": e,
+		className: t(c({
+			side: e,
+			align: n
 		}), i),
 		...a
 	});
 }
-//#endregion
 export { o as Bubble, s as BubbleContent, i as BubbleGroup, l as BubbleReactions };

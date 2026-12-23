@@ -1,7 +1,7 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
-//#region src/components/molecules/form-actions.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t } from "react/jsx-runtime";
+// src/components/molecules/form-actions.tsx
 var n = {
 	start: "justify-start",
 	center: "justify-center",
@@ -15,5 +15,4 @@ function r({ className: r, align: i = "end", ...a }) {
 		...a
 	});
 }
-//#endregion
 export { r as FormActions };

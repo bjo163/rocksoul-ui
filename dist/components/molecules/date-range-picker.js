@@ -1,16 +1,16 @@
 "use client";
-import { Button as e } from "../ui/button.js";
-import { Calendar as t } from "../ui/calendar.js";
-import { Popover as n, PopoverContent as r, PopoverTrigger as i } from "../ui/popover.js";
-import { jsx as a, jsxs as o } from "react/jsx-runtime";
-import * as s from "react";
-import { format as c } from "date-fns";
-//#region src/components/molecules/date-range-picker.tsx
+import * as e from "react";
+import { format as t } from "date-fns";
+import { Button as n } from "../ui/button.js";
+import { Calendar as r } from "../ui/calendar.js";
+import { Popover as i, PopoverContent as a, PopoverTrigger as o } from "../ui/popover.js";
+import { jsx as s, jsxs as c } from "react/jsx-runtime";
+// src/components/molecules/date-range-picker.tsx
 function l({ value: l, defaultValue: u, onChange: d, placeholder: f = "Select date range", disabled: p, className: m, numberOfMonths: h = 2 }) {
-	let [g, _] = s.useState(u), v = l === void 0 ? g : l, y = v?.from ? `${c(v.from, "MMM d, yyyy")}${v.to ? ` – ${c(v.to, "MMM d, yyyy")}` : ""}` : f;
-	return /* @__PURE__ */ o(n, { children: [/* @__PURE__ */ a(i, {
+	let [g, _] = e.useState(u), v = l === void 0 ? g : l, y = v?.from ? `${t(v.from, "MMM d, yyyy")}${v.to ? ` – ${t(v.to, "MMM d, yyyy")}` : ""}` : f;
+	return /* @__PURE__ */ c(i, { children: [/* @__PURE__ */ s(o, {
 		asChild: !0,
-		children: /* @__PURE__ */ a(e, {
+		children: /* @__PURE__ */ s(n, {
 			type: "button",
 			variant: "outline",
 			disabled: p,
@@ -18,10 +18,10 @@ function l({ value: l, defaultValue: u, onChange: d, placeholder: f = "Select da
 			"aria-label": y,
 			children: y
 		})
-	}), /* @__PURE__ */ a(r, {
+	}), /* @__PURE__ */ s(a, {
 		align: "start",
 		className: "w-auto p-0",
-		children: /* @__PURE__ */ a(t, {
+		children: /* @__PURE__ */ s(r, {
 			mode: "range",
 			selected: v,
 			onSelect: (e) => {
@@ -31,5 +31,4 @@ function l({ value: l, defaultValue: u, onChange: d, placeholder: f = "Select da
 		})
 	})] });
 }
-//#endregion
 export { l as DateRangePicker };

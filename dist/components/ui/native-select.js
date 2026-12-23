@@ -1,8 +1,8 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
+import "react";
+import { t as e } from "../../cn-T5aAJ5N8.js";
 import { ChevronDownIcon as t } from "./icons.js";
 import { jsx as n, jsxs as r } from "react/jsx-runtime";
-import "react";
-//#region src/components/ui/native-select.tsx
+// src/components/ui/native-select.tsx
 function i({ className: i, size: a = "default", ...o }) {
 	return /* @__PURE__ */ r("div", {
 		className: "group/native-select relative w-full has-[select:disabled]:opacity-50",
@@ -34,5 +34,4 @@ function o({ className: t, ...r }) {
 		...r
 	});
 }
-//#endregion
 export { i as NativeSelect, o as NativeSelectOptGroup, a as NativeSelectOption };

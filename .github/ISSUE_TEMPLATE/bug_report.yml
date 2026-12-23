@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a bug, regression, accessibility issue, or contract mismatch in @rocksoul/ui
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: What went wrong and how does it differ from expected behavior?
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Affected component, contract, or script
+      placeholder: "e.g., src/components/ui/form.tsx or npm run audit:consumer"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Impact area
+      options:
+        - Accessibility / keyboard / focus
+        - Visual / theme / RTL
+        - Public API / TypeScript types
+        - Build / dist reproducibility
+        - Audit / CI / governance
+        - Consumer integration
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, Node version, npm version, consumer repo + commit SHA"

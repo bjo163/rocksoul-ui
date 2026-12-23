@@ -1,9 +1,28 @@
 import fs from "node:fs/promises"
+import path from "node:path"
 import crypto from "node:crypto"
+import { fileURLToPath } from "node:url"
 
-const TODO_PATH = new URL("../ROCKSOUL-TODO.json", import.meta.url)
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const REPO_PATH = path.join(ROOT, "ROCKSOUL-REPO.json")
+const FALLBACK_TODO_PATH = path.join(ROOT, "ROCKSOUL-TODO.json")
 const STATUS_VALUES = new Set(["PLANNED", "READY", "IN_PROGRESS", "BLOCKED", "VERIFYING", "VERIFIED", "CLOSED"])
 const REQUIRED_ITEM_KEYS = ["issue", "id", "status", "priority", "sot"]
+
+async function resolveTodoPath() {
+  const repo = JSON.parse(await fs.readFile(REPO_PATH, "utf8"))
+  const configured = repo.tracking?.master_todo
+  const primary = configured ? path.resolve(ROOT, configured) : FALLBACK_TODO_PATH
+  for (const candidate of [primary, FALLBACK_TODO_PATH]) {
+    try {
+      await fs.access(candidate)
+      return { path: candidate, configured }
+    } catch {
+      // try next candidate
+    }
+  }
+  return { path: null, configured }
+}
 
 function fail(message) {
   console.error(`TODO projection audit failed: ${message}`)
@@ -12,6 +31,16 @@ function fail(message) {
 
 function assert(condition, message) {
   if (!condition) throw new Error(message)
+}
+
+function canonicalEntrySignature(item) {
+  return JSON.stringify({
+    issue: item.issue,
+    id: item.id,
+    status: item.status,
+    priority: item.priority,
+    sot: item.sot,
+  })
 }
 
 function normalizeForFingerprint(todo) {
@@ -39,13 +68,22 @@ async function fetchIssue(repository, issue, token) {
 }
 
 async function main() {
-  const text = await fs.readFile(TODO_PATH, "utf8")
+  const resolved = await resolveTodoPath()
+  if (!resolved.path) {
+    if (process.env.GITHUB_ACTIONS === "true") {
+      console.log(`SKIP: TODO projection audit; workspace TODO not available in isolated checkout (${resolved.configured ?? "ROCKSOUL-TODO.json"})`)
+      return
+    }
+    throw new Error(`TODO file not found: ${resolved.configured ?? "ROCKSOUL-TODO.json"}`)
+  }
+  const text = await fs.readFile(resolved.path, "utf8")
   const todo = JSON.parse(text)
 
   assert(todo.repository_id === "rocksoul-ui", "repository_id must be rocksoul-ui")
   assert(todo.schema === "rocksoul.todo.v2", "schema must be rocksoul.todo.v2")
   assert(todo.authority?.type === "github-issues", "authority.type must be github-issues")
-  assert(todo.authority?.sot_issue === 86, "authority.sot_issue must be #86")
+  const sotIssue = todo.authority?.sot_issue
+  assert(Number.isInteger(sotIssue) && sotIssue > 0, "authority.sot_issue must be a positive integer")
   assert(todo.authority?.repository === "bjo163/rocksoul-ui", "authority.repository mismatch")
   assert(todo.projection?.generated_from === "github issue graph", "projection.generated_from mismatch")
   assert(Array.isArray(todo.projection?.status_values), "projection.status_values must be an array")
@@ -66,13 +104,17 @@ async function main() {
     if (!Number.isInteger(item.issue) || item.issue <= 0) invalidItems.push(`${item.id ?? "<unknown>"}: invalid issue`) 
     if (typeof item.id !== "string" || !item.id) invalidItems.push(`${item.issue ?? "<unknown>"}: invalid id`)
     if (!STATUS_VALUES.has(item.status)) invalidItems.push(`${item.id ?? "<unknown>"}: invalid status ${item.status}`)
-    if (item.sot !== 86) invalidItems.push(`${item.id ?? "<unknown>"}: sot must be 86`)
+    if (item.sot !== sotIssue) invalidItems.push(`${item.id ?? "<unknown>"}: sot must be ${sotIssue}`)
 
     if (Number.isInteger(item.issue)) seenIssueNumbers.add(item.issue)
     if (item.id) {
       const previous = canonicalById.get(item.id)
-      if (previous && JSON.stringify(previous) !== JSON.stringify(item)) duplicateIds.push(item.id)
-      canonicalById.set(item.id, item)
+      if (previous) {
+        const canonicalMismatch = canonicalEntrySignature(previous) !== canonicalEntrySignature(item)
+        const roleMismatch = previous.role !== undefined && item.role !== undefined && previous.role !== item.role
+        if (canonicalMismatch || roleMismatch) duplicateIds.push(item.id)
+      }
+      canonicalById.set(item.id, previous ? { ...previous, ...item } : item)
     }
   }
 

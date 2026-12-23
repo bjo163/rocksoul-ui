@@ -1,6 +1,6 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
+import { t as e } from "../../cn-T5aAJ5N8.js";
 import { jsx as t } from "react/jsx-runtime";
-//#region src/components/ui/kbd.tsx
+// src/components/ui/kbd.tsx
 function n({ className: n, ...r }) {
 	return /* @__PURE__ */ t("kbd", {
 		"data-slot": "kbd",
@@ -15,5 +15,4 @@ function r({ className: n, ...r }) {
 		...r
 	});
 }
-//#endregion
 export { n as Kbd, r as KbdGroup };

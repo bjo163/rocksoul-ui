@@ -1,7 +1,7 @@
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t, jsxs as n } from "react/jsx-runtime";
 import "react";
-//#region src/components/molecules/stat.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { jsx as t, jsxs as n } from "react/jsx-runtime";
+// src/components/molecules/stat.tsx
 function r({ className: r, label: i, value: a, description: o, trend: s, ...c }) {
 	return /* @__PURE__ */ n("div", {
 		"data-slot": "stat",
@@ -23,5 +23,4 @@ function r({ className: r, label: i, value: a, description: o, trend: s, ...c })
 		]
 	});
 }
-//#endregion
 export { r as Stat };

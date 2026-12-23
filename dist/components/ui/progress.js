@@ -1,20 +1,19 @@
 "use client";
-import { t as e } from "../../cn-DhjIN-s0.js";
-import { jsx as t } from "react/jsx-runtime";
 import "react";
-import { Progress as n } from "radix-ui";
-//#region src/components/ui/progress.tsx
+import { t as e } from "../../cn-T5aAJ5N8.js";
+import { Progress as t } from "radix-ui";
+import { jsx as n } from "react/jsx-runtime";
+// src/components/ui/progress.tsx
 function r({ className: r, value: i, ...a }) {
-	return /* @__PURE__ */ t(n.Root, {
+	return /* @__PURE__ */ n(t.Root, {
 		"data-slot": "progress",
 		className: e("relative h-2 w-full overflow-hidden rounded-full bg-primary/20", r),
 		...a,
-		children: /* @__PURE__ */ t(n.Indicator, {
+		children: /* @__PURE__ */ n(t.Indicator, {
 			"data-slot": "progress-indicator",
 			className: "h-full w-full flex-1 bg-primary transition-all",
 			style: { transform: `translateX(-${100 - (i || 0)}%)` }
 		})
 	});
 }
-//#endregion
 export { r as Progress };
