@@ -112,7 +112,7 @@ Checklist implementasi design system RockSoul dari audit sampai penghapusan `com
 
 ## Phase 7 — Templates
 
-- [x] Build generic `AppShell`, `PageHeader`, `AuthLayout`, `ListPage`, `DetailPage`, dan `DashboardPage`; `SplitViewPage` sudah diimplementasikan lokal di `page-templates.tsx` namun menunggu persetujuan export public API.
+- [x] Build generic `AppShell`, `PageHeader`, `AuthLayout`, `ListPage`, `DetailPage`, `DashboardPage`, dan public `SplitViewPage` template.
 - [x] Definisikan content, loading, error, empty, dan permission slots.
 - [x] Simpan routes dan data loaders di repo consumer (`rocksoul-legend`, `rocksoul-superhero`, `rocksoul-jizz/apps/web`, `rocksoul-mftl/apps/web`).
 - [x] Verifikasi desktop, tablet, dan mobile.

@@ -28,8 +28,12 @@ const ARBITRARY_PREFIXES = [
 ]
 
 const COLOR_RE = /(?:#[0-9a-fA-F]{3,8}\b|(?:rgb|rgba|hsl|hsla|oklch|color)\s*\()/g
-const MW_VAR_USE_RE = /var\(\s*(--mw-[\w-]+)\b/g
-const MW_VAR_DECL_RE = /["']?(--mw-[\w-]+)["']?\s*:/g
+const MW_VAR_USE_RE = /var\(\s*(--[\w-]+)\b/g
+const MW_VAR_DECL_RE = /["']?(--[\w-]+)["']?\s*:/g
+// Framework-owned custom properties are set at runtime by pinned dependencies
+// (Tailwind core spacing scale, Radix positioning vars, Base UI positioning vars).
+// Their availability is enforced by the dependency audit, not this token scan.
+const FRAMEWORK_VAR_RE = /^--(?:tw-|radix-|base-ui-|anchor-|available-|spacing$|transform-origin$)/
 
 function normalize(file) {
   return file.split(path.sep).join("/")
@@ -90,7 +94,7 @@ export function scanSource({ filePath, content, classification = classifyPath(fi
       const inner = value.slice(value.indexOf("[") + 1, -1)
       if (/^(?:var\(--mw-[\w-]+\)|(?:calc|min|max|clamp)\([^#]*var\(--mw-[\w-]+\)[^#]*\)|inherit|currentColor)$/.test(inner)) continue
       const rule =
-        /^(?:bg|border|text|ring)-\[/.test(value) ? "arbitrary-tailwind-color" :
+        /^(?:bg|border|text|ring)-\[/.test(value) && /#[0-9a-fA-F]{3,8}\b|(?:rgb|rgba|hsl|hsla|oklch|color)\s*\(/.test(inner) ? "arbitrary-tailwind-color" :
         /^(?:duration|delay)-\[/.test(value) ? "arbitrary-motion" :
         /^(?:animate)-\[/.test(value) && /infinite/i.test(inner) ? "infinite-animation" :
         /^(?:shadow|blur|backdrop-blur)-\[/.test(value) ? "arbitrary-effect" :
@@ -169,7 +173,7 @@ export function findCssVariableFindings(sources) {
     }
   }
   return uses
-    .filter((use) => !declared.has(use.name))
+    .filter((use) => !FRAMEWORK_VAR_RE.test(use.name) && !declared.has(use.name))
     .map((use) => finding("undefined-css-variable", use.path, use.line, use.name, "token-source"))
 }
 

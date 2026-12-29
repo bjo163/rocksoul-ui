@@ -1,8 +1,9 @@
 import * as React from "react";
 import { type ReactNode } from "react";
+import type { VisualSystemV2DensityMode, VisualSystemV2SurfacePersonality } from "../contracts/visual-system-v2";
 export type BackendState = "online" | "degraded" | "offline";
 export type ResourceGroup = "System" | "Resource" | "Workspace" | "Account";
-export type SurfacePersonality = "operator" | "editorial";
+export type SurfacePersonality = VisualSystemV2SurfacePersonality;
 export interface AppResource {
     id: string;
     label: string;
@@ -112,7 +113,7 @@ export declare function AppTopbar({ breadcrumbs, backendState, user, unreadCount
     onOpenCommands: () => void;
     onOpenNotifications: () => void;
 }): React.JSX.Element;
-export declare function ApplicationShell({ activeResource, breadcrumbs, children, backendState, user, permissions, resources, notifications, commandActions, surfacePersonality, }: {
+export declare function ApplicationShell({ activeResource, breadcrumbs, children, backendState, user, permissions, resources, notifications, commandActions, surfacePersonality, densityMode, }: {
     activeResource: string;
     breadcrumbs: Array<{
         label: string;
@@ -129,4 +130,5 @@ export declare function ApplicationShell({ activeResource, breadcrumbs, children
     notifications?: AppNotification[];
     commandActions?: AppCommandAction[];
     surfacePersonality?: SurfacePersonality;
+    densityMode?: VisualSystemV2DensityMode;
 }): React.JSX.Element;

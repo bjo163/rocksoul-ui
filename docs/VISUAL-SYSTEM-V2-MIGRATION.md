@@ -73,6 +73,8 @@ Use the frozen personality vocabulary rather than inventing a new UI personality
 
 Personality is a surface-level semantic contract. It should not be recreated by manually stacking unrelated CSS classes.
 
+`ApplicationShell` accepts `surfacePersonality` and `densityMode` props. The default personality is `operator`, which supplies its own density when `densityMode` is omitted. An explicit `densityMode` overrides that surface default. The shell applies selected values as `data-surface-personality` and, when supplied, `data-density` attributes. Runtime CSS maps all six personalities and all three density modes to shared shell tokens. `mw-density-stack` and `mw-density-gap` consume spacing tokens in flex and grid layouts, `mw-density-card` consumes padding and radius tokens, and page-template headings use the shell heading-tracking token.
+
 ## Graph and chart semantics
 
 Use the frozen V2 graph node/edge and chart IDs exposed by `visual-system-v2.ts`. Selection and focus are interaction concerns, not replacements for semantic type, lifecycle, provenance or severity.

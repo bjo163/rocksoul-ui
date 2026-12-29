@@ -47,6 +47,27 @@ test("detects undefined --mw CSS variables", () => {
   assert.deepEqual(findings.map((item) => item.value), ["--mw-not-declared"])
 })
 
+test("detects undefined non-prefixed CSS variables", () => {
+  const findings = findCssVariableFindings([
+    { filePath: "src/c.css", content: ".c { color: var(--not-declared-anywhere); }" },
+  ])
+  assert.deepEqual(findings.map((item) => item.value), ["--not-declared-anywhere"])
+})
+
+test("ignores framework runtime custom properties", () => {
+  const findings = findCssVariableFindings([
+    { filePath: "src/d.tsx", content: 'const cls = "h-[var(--radix-select-trigger-width)] w-(--anchor-width) gap-[calc(var(--spacing)*4)] shadow-[0_0_0_1px_var(--tw-shadow-color)]"' },
+  ])
+  assert.deepEqual(findings.map((item) => item.value), [])
+})
+
+test("classifies numeric arbitrary text/ring values as value, not color", () => {
+  assert.deepEqual(
+    rules('const x = "text-[10px] ring-[3px]"'),
+    new Set(["arbitrary-tailwind-value"]),
+  )
+})
+
 test("recognizes quoted runtime custom-property declarations", () => {
   const findings = findCssVariableFindings([
     { filePath: "src/example.tsx", content: 'const style = { "--mw-runtime-grid": `url(grid.svg)` }; const css = "var(--mw-runtime-grid)"' },

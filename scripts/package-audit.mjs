@@ -55,6 +55,15 @@ if(!pkg.files?.includes("dist")) failures.push("dist package file allowlist")
 if(pkg.scripts?.prepare!=="npm run build:lib") failures.push("Git dependency prepare build")
 
 try {
+  const builtStyles=await readFile(path.join(root,"dist","styles.css"),"utf8")
+  for(const token of ["--font-serif:","--radius:","--primary:","--secondary:","--muted:","--foreground:","--sidebar-border:","--sidebar-accent:"]) {
+    if(!builtStyles.includes(token)) failures.push(`built styles missing runtime token ${token}`)
+  }
+} catch {
+  failures.push("built styles token contract")
+}
+
+try {
   const declarations=await readFile(path.join(root,"dist","index.d.ts"),"utf8")
   if(declarations.includes("styles.css")) failures.push("type entry must not import CSS")
 } catch {}

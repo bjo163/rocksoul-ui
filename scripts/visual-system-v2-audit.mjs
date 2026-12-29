@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises"
 const projection = JSON.parse(await readFile("src/contracts/visual-system-v2.compatibility.json", "utf8"))
 const runtime = await readFile("src/contracts/visual-system-v2.ts", "utf8")
 const assetSync = await readFile("src/contracts/assets-v2.ts", "utf8")
+const runtimeStyles = await readFile("src/accessibility.css", "utf8")
+const applicationShell = await readFile("src/components/application-shell.tsx", "utf8")
 const pkg = JSON.parse(await readFile("package.json", "utf8"))
 
 const failures = []
@@ -43,6 +45,24 @@ if (projection.layers?.rocksoul !== "human-intervention") failures.push("ROCKSOU
 for (const [key, expected] of Object.entries(exact)) {
   if (!sameSet(projection[key], expected)) failures.push(key + " drifted from the frozen upstream projection")
 }
+
+for (const personality of projection.surfacePersonalities ?? []) {
+  if (!runtimeStyles.includes(`[data-surface-personality="${personality}"]`)) {
+    failures.push(`runtime styles missing surface personality ${personality}`)
+  }
+}
+for (const density of projection.densityModes ?? []) {
+  if (!runtimeStyles.includes(`[data-density="${density}"]`)) {
+    failures.push(`runtime styles missing density mode ${density}`)
+  }
+}
+for (const token of ["--mw-shell-gap", "--mw-shell-card-padding", "--mw-shell-radius", "--mw-shell-heading-tracking", ".mw-density-stack", ".mw-density-gap", ".mw-density-card"]) {
+  if (!runtimeStyles.includes(token)) failures.push(`runtime styles missing composed token ${token}`)
+}
+if (!applicationShell.includes("surfacePersonality?: SurfacePersonality")) failures.push("ApplicationShell does not expose the frozen surface personality contract")
+if (!applicationShell.includes("densityMode?: VisualSystemV2DensityMode")) failures.push("ApplicationShell does not expose the frozen density mode contract")
+if (!applicationShell.includes("data-surface-personality={surfacePersonality}")) failures.push("ApplicationShell does not apply the surface personality to its root")
+if (!applicationShell.includes("data-density={densityMode}")) failures.push("ApplicationShell does not apply the density mode to its root")
 
 const assetRepository = readString(assetSync, "repository")
 const assetCommit = readString(assetSync, "commit")

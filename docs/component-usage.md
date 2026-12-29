@@ -13,6 +13,7 @@ Consuming applications (`rocksoul-legend`, `rocksoul-superhero`, `rocksoul-jizz/
 | Forms | Field, FieldLabel, FieldDescription, FieldError, Input, Textarea, Checkbox, RadioGroup, Switch, Select, NativeSelect |
 | Actions | Button, ButtonGroup, DropdownMenu, ContextMenu |
 | Layout | Card, Separator, ScrollArea, Resizable, Accordion, Collapsible |
+| Templates | AuthLayout, ListPage, DetailPage, DashboardPage, SplitViewPage |
 | Navigation | Tabs, Breadcrumb, Pagination, NavigationMenu, Sidebar, Command |
 | Overlays | Dialog, AlertDialog, Sheet, Drawer, Popover, Tooltip, HoverCard |
 | Feedback | Alert, Badge, Progress, Spinner, Skeleton, Empty, Toaster |
@@ -20,6 +21,14 @@ Consuming applications (`rocksoul-legend`, `rocksoul-superhero`, `rocksoul-jizz/
 | Domain UI | StatusBadge, LegalStatus, SourceBlock, ResearchDomainOwnershipMap, ApplicationShell |
 
 All primitive modules have built exports and TypeScript declarations. Keyboard/focus tests cover key controls; they are not exhaustive browser certification of every component. `npm run test:browser` covers Storybook/playground accessibility and theme switching across desktop and mobile viewports.
+
+`SplitViewPage` provides a responsive primary/secondary page frame. Pass the main surface as `primary` and supporting context or actions as `secondary`.
+
+```tsx
+import { SplitViewPage } from "@rocksoul/ui/components/templates"
+
+<SplitViewPage title="Case review" primary={<CaseDetail />} secondary={<EvidencePanel />} />
+```
 
 DatePicker remains a composition recipe (Calendar + Popover). `DataTable` is the reusable organism for client-side data views; its filtering, pagination, selection, expansion, density and column controls are controlled or uncontrolled through its public props. Server query state remains in the consumer.
 

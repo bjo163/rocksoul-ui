@@ -36,7 +36,7 @@ function i({ children: t, logo: i, title: a, description: o, footer: s, classNam
 function a({ title: i, description: a, actions: o, header: s, children: c, footer: l, className: u, contentClassName: d, dataSlot: f = "page-template" }) {
 	return /* @__PURE__ */ r("div", {
 		"data-slot": f,
-		className: e("mx-auto flex w-full max-w-screen-2xl flex-col gap-6 p-6", u),
+		className: e("mw-density-stack mw-density-card mx-auto flex w-full max-w-screen-2xl flex-col gap-6 p-6", u),
 		children: [
 			s ?? /* @__PURE__ */ n(t, {
 				title: i,
@@ -73,4 +73,22 @@ function c(e) {
 		...e
 	});
 }
-export { i as AuthLayout, c as DashboardPage, s as DetailPage, o as ListPage, a as TemplateFrame };
+function l({ primary: t, secondary: i, secondaryClassName: o, ...s }) {
+	return /* @__PURE__ */ n(a, {
+		dataSlot: "split-view-page",
+		...s,
+		children: /* @__PURE__ */ r("div", {
+			className: "mw-density-gap grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)]",
+			children: [/* @__PURE__ */ n("div", {
+				"data-slot": "split-view-primary",
+				className: "min-w-0",
+				children: t
+			}), /* @__PURE__ */ n("aside", {
+				"data-slot": "split-view-secondary",
+				className: e("min-w-0", o),
+				children: i
+			})]
+		})
+	});
+}
+export { i as AuthLayout, c as DashboardPage, s as DetailPage, o as ListPage, l as SplitViewPage, a as TemplateFrame };

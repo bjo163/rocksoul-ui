@@ -9,6 +9,7 @@ import { cn } from "../lib/cn"
 import { v2NavigationItems, v2ResourceDescriptors } from "../contracts/assets-v2"
 import { useApplicationActions } from "../contracts/interactions"
 import { NavigationLink } from "./navigation"
+import type { VisualSystemV2DensityMode, VisualSystemV2SurfacePersonality } from "../contracts/visual-system-v2"
 
 function IconButton({ label, children, ...props }: React.ComponentProps<typeof PrimitiveButton> & { label: string }) {
   return <PrimitiveButton variant="ghost" size="icon" aria-label={label} title={label} {...props}>{children}</PrimitiveButton>
@@ -16,7 +17,7 @@ function IconButton({ label, children, ...props }: React.ComponentProps<typeof P
 
 export type BackendState = "online" | "degraded" | "offline"
 export type ResourceGroup = "System" | "Resource" | "Workspace" | "Account"
-export type SurfacePersonality = "operator" | "editorial"
+export type SurfacePersonality = VisualSystemV2SurfacePersonality
 
 export interface AppResource {
   id: string
@@ -339,6 +340,7 @@ export function ApplicationShell({
   notifications = [],
   commandActions,
   surfacePersonality = "operator",
+  densityMode,
 }: {
   activeResource: string
   breadcrumbs: Array<{ label: string; href?: string }>
@@ -350,6 +352,7 @@ export function ApplicationShell({
   notifications?: AppNotification[]
   commandActions?: AppCommandAction[]
   surfacePersonality?: SurfacePersonality
+  densityMode?: VisualSystemV2DensityMode
 }) {
   const [navOpen, setNavOpen] = useState(false)
   const [commandsOpen, setCommandsOpen] = useState(false)
@@ -379,7 +382,7 @@ export function ApplicationShell({
   })
 
   return (
-    <div className="mw-platform min-h-screen bg-background text-foreground" data-surface-personality={surfacePersonality}>
+    <div className="mw-platform min-h-screen bg-background text-foreground" data-surface-personality={surfacePersonality} data-density={densityMode}>
       <a href="#mw-main-content" className="fixed left-3 top-3 z-50 -translate-y-20 bg-primary px-4 py-3 text-sm font-bold text-primary-foreground focus:translate-y-0">Skip to main content</a>
 
       <div className="flex min-h-screen">
@@ -398,7 +401,7 @@ export function ApplicationShell({
 
         <div className="min-w-0 flex-1">
           <AppTopbar breadcrumbs={breadcrumbs} backendState={backendState} user={user} unreadCount={unreadCount} onOpenMenu={() => setNavOpen(true)} onOpenCommands={() => setCommandsOpen(true)} onOpenNotifications={() => setNotificationsOpen(true)} />
-          <main id="mw-main-content" className="min-w-0" tabIndex={-1}>{children}</main>
+          <main id="mw-main-content" className="mw-density-stack min-w-0" tabIndex={-1}>{children}</main>
         </div>
       </div>
 

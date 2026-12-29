@@ -9,6 +9,7 @@ import {
   UserMenu,
   applicationResources,
 } from "../components/application-shell"
+import { SplitViewPage } from "../components/templates/page-templates"
 import {
   AIWorkspaceScreen,
   ApplicationStatesScreen,
@@ -36,6 +37,14 @@ export const AIWorkspace: Story = { render: () => <AIWorkspaceScreen /> }
 export const ProfileSettings: Story = { render: () => <ProfileSettingsScreen /> }
 export const AuthorizationUX: Story = { render: () => <AuthorizationScreen /> }
 export const ErrorEmptyLoading: Story = { render: () => <ApplicationStatesScreen /> }
+export const SplitViewTemplate: Story = {
+  render: () => <SplitViewPage
+    title="Case review"
+    description="Inspect the record beside its supporting evidence."
+    primary={<div className="border border-border bg-card p-6">Primary record details</div>}
+    secondary={<div className="border border-border bg-panel p-6">Evidence and review actions</div>}
+  />,
+}
 
 export const ShellParts: Story = {
   render: () => (

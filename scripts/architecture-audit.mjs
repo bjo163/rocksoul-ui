@@ -107,6 +107,7 @@ async function componentFiles(relativeDirectory) {
 export async function verifyInventory(inventory) {
   const inventoryFailures = []
   const expected = {
+    atoms: await componentFiles("components/ui"),
     molecules: await componentFiles("components/molecules"),
     organisms: await componentFiles("components/organisms"),
     templates: await componentFiles("components/templates"),

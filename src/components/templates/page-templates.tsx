@@ -37,7 +37,7 @@ export type PageTemplateProps = {
 }
 
 function TemplateFrame({ title, description, actions, header, children, footer, className, contentClassName, dataSlot = "page-template" }: PageTemplateProps) {
-  return <div data-slot={dataSlot} className={cn("mx-auto flex w-full max-w-screen-2xl flex-col gap-6 p-6", className)}>
+  return <div data-slot={dataSlot} className={cn("mw-density-stack mw-density-card mx-auto flex w-full max-w-screen-2xl flex-col gap-6 p-6", className)}>
     {header ?? <PageHeader title={title} description={description} actions={actions} />}
     <section data-slot="page-template-content" className={cn("min-w-0", contentClassName)}>{children}</section>
     {footer ? <footer data-slot="page-template-footer">{footer}</footer> : null}
@@ -54,9 +54,9 @@ export type SplitViewPageProps = Omit<PageTemplateProps, "children"> & {
   secondaryClassName?: string
 }
 
-function SplitViewPage({ primary, secondary, secondaryClassName, ...props }: SplitViewPageProps) {
+export function SplitViewPage({ primary, secondary, secondaryClassName, ...props }: SplitViewPageProps) {
   return <TemplateFrame dataSlot="split-view-page" {...props}>
-    <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)]">
+    <div className="mw-density-gap grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)]">
       <div data-slot="split-view-primary" className="min-w-0">{primary}</div>
       <aside data-slot="split-view-secondary" className={cn("min-w-0", secondaryClassName)}>{secondary}</aside>
     </div>

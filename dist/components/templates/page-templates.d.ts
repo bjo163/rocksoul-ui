@@ -28,4 +28,5 @@ export type SplitViewPageProps = Omit<PageTemplateProps, "children"> & {
     secondary: React.ReactNode;
     secondaryClassName?: string;
 };
+export declare function SplitViewPage({ primary, secondary, secondaryClassName, ...props }: SplitViewPageProps): React.JSX.Element;
 export { AuthLayout, TemplateFrame };

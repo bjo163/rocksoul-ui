@@ -2,16 +2,36 @@ import { readFile, readdir } from "node:fs/promises"
 import path from "node:path"
 
 const root = process.cwd()
-const css = await readFile(path.join(root, "src/styles.css"), "utf8")
+const stylesCss = await readFile(path.join(root, "src/styles.css"), "utf8")
+const accessibilityCss = await readFile(path.join(root, "src/accessibility.css"), "utf8")
+const css = [stylesCss, accessibilityCss].join("\n")
 const violations = []
 
 for (const [index, line] of css.split(/\r?\n/).entries()) {
   if (!/(#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(|color\()/.test(line)) continue
-  if (!/--mw-[\w-]+\s*:/.test(line)) violations.push(`styles.css:${index + 1}: raw color must be a canonical --mw-* token declaration`)
+  if (!/--mw-[\w-]+\s*:/.test(line)) violations.push(`runtime CSS:${index + 1}: raw color must be a canonical --mw-* token declaration`)
 }
 
 for (const token of ["--mw-space-4", "--mw-radius-md", "--mw-motion-base", "--mw-hero-overlay-strong", "--mw-perspective-violet"]) {
   if (!css.includes(token)) violations.push(`styles.css: missing token ${token}`)
+}
+
+// Tailwind's default theme provides --font-serif. Keep the import and a
+// canonical consumer so the utility remains part of the generated stylesheet.
+if (!stylesCss.includes('@import "tailwindcss"')) violations.push("styles.css: Tailwind theme import is required for font-serif")
+const dossierHeader = await readFile(path.join(root, "src/components/dossier-header.tsx"), "utf8")
+if (!dossierHeader.includes("font-serif")) violations.push("dossier-header.tsx: archive-serif typography role is not consumed")
+
+// Bare-variable compatibility aliases are consumed by composed primitives
+// (input-group, bubble, sidebar) and must stay declared in BOTH theme scopes
+// so utilities and arbitrary values resolve under dark and light themes.
+const compatibilityAliases = ["--radius", "--primary", "--secondary", "--muted", "--foreground", "--sidebar-border", "--sidebar-accent"]
+const darkBlock = accessibilityCss.slice(accessibilityCss.indexOf(":root,"), accessibilityCss.indexOf('[data-theme="light"]'))
+const lightBlock = accessibilityCss.slice(accessibilityCss.indexOf('[data-theme="light"]'))
+for (const alias of compatibilityAliases) {
+  if (!darkBlock.includes(`${alias}:`) || !lightBlock.includes(`${alias}:`)) {
+    violations.push(`accessibility.css: compatibility alias ${alias} must be declared in dark and light theme blocks`)
+  }
 }
 
 async function collectUiSources(directory, output = []) {

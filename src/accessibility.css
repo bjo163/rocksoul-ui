@@ -1,3 +1,134 @@
+/* Compatibility aliases for composed primitives that still consume the
+   shadcn-style bare names. Keep these theme-scoped and map them to canonical
+   --mw-* variables; new components should use the semantic names directly. */
+:root,
+[data-theme="dark"] {
+  --radius: var(--mw-radius-sm);
+  --primary: var(--mw-brand-crimson-ui);
+  --secondary: var(--mw-surface-panel);
+  --muted: var(--mw-surface-panel);
+  --foreground: var(--mw-text-primary);
+  --sidebar-border: var(--mw-border-default);
+  --sidebar-accent: var(--mw-surface-overlay);
+}
+
+[data-theme="light"],
+.light {
+  --radius: var(--mw-radius-sm);
+  --primary: var(--mw-brand-crimson-ui);
+  --secondary: var(--mw-surface-panel);
+  --muted: var(--mw-surface-panel);
+  --foreground: var(--mw-text-primary);
+  --sidebar-border: var(--mw-border-default);
+  --sidebar-accent: var(--mw-surface-overlay);
+}
+
+/* Visual System V2 composition and density tokens. These preserve semantic
+   data vocabularies while keeping global theme tokens in charge of color. */
+.mw-platform {
+  --mw-shell-density: 1;
+  --mw-shell-gap: var(--mw-space-16);
+  --mw-shell-card-padding: var(--mw-space-16);
+  --mw-shell-radius: var(--mw-radius-md);
+  --mw-shell-heading-tracking: -0.02em;
+}
+
+[data-surface-personality="operator"] {
+  --mw-shell-density: .9;
+  --mw-shell-gap: var(--mw-space-12);
+  --mw-shell-card-padding: var(--mw-space-12);
+  --mw-shell-radius: var(--mw-radius-md);
+  --mw-shell-heading-tracking: -0.015em;
+}
+
+[data-surface-personality="forensic"] {
+  --mw-shell-density: .94;
+  --mw-shell-gap: var(--mw-space-12);
+  --mw-shell-card-padding: var(--mw-space-16);
+  --mw-shell-radius: var(--mw-radius-sm);
+  --mw-shell-heading-tracking: -0.02em;
+}
+
+[data-surface-personality="editorial"] {
+  --mw-shell-density: 1.08;
+  --mw-shell-gap: var(--mw-space-20);
+  --mw-shell-card-padding: var(--mw-space-20);
+  --mw-shell-radius: var(--mw-radius-lg);
+  --mw-shell-heading-tracking: -0.035em;
+}
+
+[data-surface-personality="archive"] {
+  --mw-shell-density: 1;
+  --mw-shell-gap: var(--mw-space-16);
+  --mw-shell-card-padding: var(--mw-space-16);
+  --mw-shell-radius: var(--mw-radius-sm);
+  --mw-shell-heading-tracking: -0.025em;
+}
+
+[data-surface-personality="cinematic"] {
+  --mw-shell-density: 1;
+  --mw-shell-gap: var(--mw-space-16);
+  --mw-shell-card-padding: var(--mw-space-20);
+  --mw-shell-radius: var(--mw-radius-none);
+  --mw-shell-heading-tracking: -0.045em;
+}
+
+[data-surface-personality="community"] {
+  --mw-shell-density: 1.04;
+  --mw-shell-gap: var(--mw-space-16);
+  --mw-shell-card-padding: var(--mw-space-16);
+  --mw-shell-radius: var(--mw-radius-md);
+  --mw-shell-heading-tracking: -0.02em;
+}
+
+[data-density="compact"] {
+  --mw-shell-density: .84;
+  --mw-shell-gap: var(--mw-space-12);
+  --mw-shell-card-padding: var(--mw-space-12);
+}
+
+[data-density="comfortable"] {
+  --mw-shell-density: 1;
+  --mw-shell-gap: var(--mw-space-16);
+  --mw-shell-card-padding: var(--mw-space-16);
+}
+
+[data-density="editorial"] {
+  --mw-shell-density: 1.12;
+  --mw-shell-gap: var(--mw-space-24);
+  --mw-shell-card-padding: var(--mw-space-24);
+}
+
+.mw-density-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mw-shell-gap, var(--mw-space-16));
+}
+
+.mw-density-gap {
+  gap: var(--mw-shell-gap, var(--mw-space-16));
+}
+
+.mw-density-card {
+  padding: var(--mw-shell-card-padding, var(--mw-space-16));
+  border-radius: var(--mw-shell-radius, var(--mw-radius-md));
+}
+
+.mw-platform [data-slot="page-header"] h1 {
+  letter-spacing: var(--mw-shell-heading-tracking, -0.02em);
+}
+
+.mw-platform #mw-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mw-shell-gap, var(--mw-space-16));
+}
+
+.mw-platform [data-slot="page-template"] {
+  gap: var(--mw-shell-gap, var(--mw-space-16));
+  border-radius: var(--mw-shell-radius, var(--mw-radius-md));
+}
+
 /* Accessibility overrides for authored interactive surfaces. */
 [data-slot="button"].bg-panel {
   color: var(--mw-text-primary);

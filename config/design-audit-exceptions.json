@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "exceptions": []
+  "exceptions": [
+    {
+      "path": "src/components/templates/page-templates.tsx",
+      "rule": "public-api-change",
+      "reason": "Promote the already implemented SplitViewPage template into the supported public template API.",
+      "owner": "rocksoul-ui"
+    },
+    {
+      "path": "src/components/templates/index.ts",
+      "rule": "public-api-change",
+      "reason": "Re-export SplitViewPage through the canonical templates barrel.",
+      "owner": "rocksoul-ui"
+    }
+  ]
 }

@@ -3,11 +3,13 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { useForm } from "react-hook-form"
 import { SimplePagination } from "../components/molecules/pagination"
+import { ApplicationShell } from "../components/application-shell"
 import {
   AuthLayout,
   DashboardPage,
   DetailPage,
   ListPage,
+  SplitViewPage,
 } from "../components/templates/page-templates"
 import { MoonWitnessBrand, MoonWitnessMark } from "../components/brand"
 import { DomainRecordSummary } from "../components/domain-record-summary"
@@ -128,7 +130,7 @@ describe("WorkflowStrip", () => {
 })
 
 describe("page templates", () => {
-  it("renders AuthLayout, ListPage, DetailPage, and DashboardPage slots", () => {
+  it("renders AuthLayout, ListPage, DetailPage, DashboardPage, and SplitViewPage slots", () => {
     render(
       <>
         <AuthLayout title="Sign in" description="Workspace auth" footer="Protected">
@@ -137,6 +139,7 @@ describe("page templates", () => {
         <ListPage title="Cases"><span>List body</span></ListPage>
         <DetailPage title="Case Detail" footer="Trail footer"><span>Detail body</span></DetailPage>
         <DashboardPage title="Overview"><span>Dashboard body</span></DashboardPage>
+        <SplitViewPage title="Review" primary={<span>Primary pane</span>} secondary={<span>Secondary pane</span>} />
       </>,
     )
 
@@ -144,6 +147,52 @@ describe("page templates", () => {
     expect(screen.getByText("List body").closest("[data-slot='list-page']")).toBeInTheDocument()
     expect(screen.getByText("Detail body").closest("[data-slot='detail-page']")).toBeInTheDocument()
     expect(screen.getByText("Dashboard body").closest("[data-slot='dashboard-page']")).toBeInTheDocument()
+    const splitView = screen.getByText("Primary pane").closest("[data-slot='split-view-page']")
+    expect(splitView).toBeInTheDocument()
+    expect(splitView).toHaveClass("mw-density-card")
+    expect(splitView).toContainElement(screen.getByText("Secondary pane"))
+    const splitGrid = splitView?.querySelector(".mw-density-gap.grid")
+    expect(splitGrid).toBeInTheDocument()
+  })
+
+  it("applies Visual System V2 personality and density on ApplicationShell", () => {
+    const { container, rerender } = render(
+      <ApplicationShell
+        activeResource="dashboard"
+        breadcrumbs={[{ label: "Dashboard" }]}
+        surfacePersonality="forensic"
+        densityMode="compact"
+      >
+        <span>Shell content</span>
+      </ApplicationShell>,
+    )
+    const shell = container.querySelector(".mw-platform")
+    expect(shell).toHaveAttribute("data-surface-personality", "forensic")
+    expect(shell).toHaveAttribute("data-density", "compact")
+
+    rerender(
+      <ApplicationShell
+        activeResource="dashboard"
+        breadcrumbs={[{ label: "Dashboard" }]}
+        surfacePersonality="cinematic"
+        densityMode="editorial"
+      >
+        <span>Shell content</span>
+      </ApplicationShell>,
+    )
+    expect(shell).toHaveAttribute("data-surface-personality", "cinematic")
+    expect(shell).toHaveAttribute("data-density", "editorial")
+  })
+
+  it("preserves personality density when the consumer does not set a density mode", () => {
+    const { container } = render(
+      <ApplicationShell activeResource="dashboard" breadcrumbs={[]} surfacePersonality="operator">
+        <span>Shell content</span>
+      </ApplicationShell>,
+    )
+    const shell = container.querySelector(".mw-platform")
+    expect(shell).toHaveAttribute("data-surface-personality", "operator")
+    expect(shell).not.toHaveAttribute("data-density")
   })
 })
 

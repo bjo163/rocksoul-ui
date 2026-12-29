@@ -28,6 +28,14 @@ try {
   failures.push(`package self-import failed: ${error instanceof Error ? error.message : String(error)}`)
 }
 
+let templates
+try {
+  templates = await import("@rocksoul/ui/components/templates")
+} catch (error) {
+  failures.push(`template subpath import failed: ${error instanceof Error ? error.message : String(error)}`)
+}
+if (templates && !("SplitViewPage" in templates)) failures.push("missing template export SplitViewPage")
+
 for (const symbol of [
   "ApplicationShell",
   "ApplicationActionsProvider",
